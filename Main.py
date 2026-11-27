@@ -1,6 +1,6 @@
 from Settings import Cad
-from Arbol_Binario import ArbolBinario
-from SQL import SQL
+from Canciones.Arbol_Binario import ArbolBinario
+from Canciones.SQL import SQL
 
 class Menu:
     # La variable self.arboles representa los 6 árboles
