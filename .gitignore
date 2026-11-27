@@ -1,0 +1,15 @@
+# Entornos virtuales
+venv/
+.venv/
+venv311/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Configuración de IDE
+.idea/
+.vscode/
+
+# Variables de entorno
+.env
