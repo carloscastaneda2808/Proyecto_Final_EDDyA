@@ -60,7 +60,9 @@ class Menu:
         orden, mensaje = "", "el dato"
 
         match self.verificar(0, 6):
-            case 0: self.get_input(Cad.inicio)
+            case 0:
+                self.get_input(Cad.inicio)
+                return
             case 1: orden, mensaje = Cad.id, "el ID"
             case 2: orden, mensaje = Cad.nombre, "el nombre"
             case 3: orden, mensaje = Cad.artista, "el artista"
