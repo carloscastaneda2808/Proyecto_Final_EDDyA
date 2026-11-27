@@ -1,6 +1,15 @@
+from Estructuras_Datos.Settings import Cad
+
 class Nodo:
-    def __init__(self, dato):
-        self.dato = dato
+    def __init__(self, id, nombre, artista, album, genero, duracion):
+        self.datos = {
+            Cad.id: int(id),
+            Cad.nombre: nombre,
+            Cad.artista: artista,
+            Cad.album: album,
+            Cad.genero: genero,
+            Cad.duracion: int(duracion)
+        }
         self.anterior = None
         self.siguiente = None
 

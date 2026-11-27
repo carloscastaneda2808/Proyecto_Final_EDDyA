@@ -1,6 +1,6 @@
-from Cola import Cola
-from Settings import Cad
-from SQL import SQL
+from Estructuras_Datos.Cola import Cola
+from Estructuras_Datos.Settings import Cad
+from Canciones.SQL import SQL
 
 class Nodo:
     # Los datos de la canción se guardan en un diccionario
@@ -38,21 +38,21 @@ class ArbolBinario:
         if self.raiz is None:
             self.raiz = Nodo(*datos)
         else:
-            self._insertar(Nodo(*datos), self.raiz)
+            self.insertar_recursivo(Nodo(*datos), self.raiz)
 
         return antes < self.contar_nodos()
 
     # Función que se llama recursivamente, no es necesario decir que dato se utilizara
     # para acomodar la canción, ya que se guarda dentro del arbol en self.orden.
     # Si la canción añadida cuenta con el mismo dato de orden que otra, se direcciona a la raiz derecha
-    def _insertar(self, cancion, raiz):
+    def insertar_recursivo(self, cancion, raiz):
         if raiz is None:
             return cancion
 
         if cancion.datos[self.orden] < raiz.datos[self.orden]:
-            raiz.izquierdo = self._insertar(cancion, raiz.izquierdo)
+            raiz.izquierdo = self.insertar_recursivo(cancion, raiz.izquierdo)
         elif cancion.datos[self.orden] >= raiz.datos[self.orden]:
-            raiz.derecho = self._insertar(cancion, raiz.derecho)
+            raiz.derecho = self.insertar_recursivo(cancion, raiz.derecho)
 
         return raiz
 
@@ -63,26 +63,26 @@ class ArbolBinario:
             self.sql.insertar(*datos)
 
     def contar_nodos(self):
-        return self._contar_nodos(self.raiz)
+        return self.contar_nodos_recursiva(self.raiz)
 
-    def _contar_nodos(self, raiz):
+    def contar_nodos_recursiva(self, raiz):
         if raiz is None:
             return 0
 
         return (1
-                + self._contar_nodos(raiz.izquierdo)
-                + self._contar_nodos(raiz.derecho))
+                + self.contar_nodos_recursiva(raiz.izquierdo)
+                + self.contar_nodos_recursiva(raiz.derecho))
 
     def altura(self):
-        return self._altura(self.raiz)
+        return self.altura_recursiva(self.raiz)
 
-    def _altura(self, raiz):
+    def altura_recursiva(self, raiz) -> int:
         if raiz is None:
             return -1
 
         return 1 + max(
-            self._altura(raiz.izquierdo),
-            self._altura(raiz.derecho)
+            self.altura_recursiva(raiz.izquierdo),
+            self.altura_recursiva(raiz.derecho)
         )
 
     # Función para buscar una canción con un dato que llama a la función recursiva
@@ -94,7 +94,7 @@ class ArbolBinario:
         canciones = []
 
         while raiz is not None:
-            raiz = self._buscar(dato, raiz)
+            raiz = self.buscar_recursivo(dato, raiz)
             if raiz is not None:
                 canciones.append(raiz)
                 raiz = raiz.derecho
@@ -105,45 +105,45 @@ class ArbolBinario:
     # el tipo del dato debe ser igual al tipo de self.orden. Ejemplo: si se busca
     # una canción con id, se debe buscar en el arbol con self.orden de tipo id. Esto no
     # dara error porque se administrara en el menú.
-    def _buscar(self, dato, raiz):
+    def buscar_recursivo(self, dato, raiz):
         if raiz is None:
             return None
 
         if dato == raiz.datos[self.orden]:
             return raiz
         elif dato < raiz.datos[self.orden]:
-            return self._buscar(dato, raiz.izquierdo)
+            return self.buscar_recursivo(dato, raiz.izquierdo)
         else:
-            return self._buscar(dato, raiz.derecho)
+            return self.buscar_recursivo(dato, raiz.derecho)
 
     def esta_vacio(self):
         return self.raiz is None
 
     def preorden(self):
-        self._preorden(self.raiz)
+        self.preorden_recursivo(self.raiz)
 
-    def _preorden(self, raiz):
+    def preorden_recursivo(self, raiz):
         if raiz is not None:
             print(f"{raiz}\n")
-            self._preorden(raiz.izquierdo)
-            self._preorden(raiz.derecho)
+            self.preorden_recursivo(raiz.izquierdo)
+            self.preorden_recursivo(raiz.derecho)
 
     def inorden(self):
-        self._inorden(self.raiz)
+        self.inorden_recursivo(self.raiz)
 
-    def _inorden(self, raiz):
+    def inorden_recursivo(self, raiz):
         if raiz is not None:
-            self._inorden(raiz.izquierdo)
+            self.inorden_recursivo(raiz.izquierdo)
             print(f"{raiz}\n")
-            self._inorden(raiz.derecho)
+            self.inorden_recursivo(raiz.derecho)
 
     def postorden(self):
-        self._postorden(self.raiz)
+        self.postorden_recursivo(self.raiz)
 
-    def _postorden(self, raiz):
+    def postorden_recursivo(self, raiz):
         if raiz is not None:
-            self._postorden(raiz.izquierdo)
-            self._postorden(raiz.derecho)
+            self.postorden_recursivo(raiz.izquierdo)
+            self.postorden_recursivo(raiz.derecho)
             print(f"{raiz}\n")
 
     def recorrido_por_niveles(self):

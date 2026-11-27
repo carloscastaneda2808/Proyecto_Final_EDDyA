@@ -1,5 +1,4 @@
 2.1. Datos de las canciones
-
 2.2. Lista de reproducción
 lista circular doble
 

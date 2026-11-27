@@ -14,7 +14,7 @@ class Pila:
         self.nodo = Nodo(valor)
         self.lista = ListaEnlazada()
 
-    def empty():
+    def empty(self):
         return Pila()
 
     def push(self, x):

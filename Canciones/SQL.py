@@ -6,7 +6,7 @@ class SQL:
         self.conexion = psycopg2.connect(
             host = "localhost",
             database = "canciones",
-            user = "postgres",
+            user = "usuario",
             password = "contrasenia",
             port = "5432"
         )
