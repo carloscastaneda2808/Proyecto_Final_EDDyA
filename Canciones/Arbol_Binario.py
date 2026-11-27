@@ -1,5 +1,5 @@
 from Estructuras_Datos.Cola import Cola
-from Settings import Cad
+from Estructuras_Datos.Settings import Cad
 from Canciones.SQL import SQL
 
 class Nodo:

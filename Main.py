@@ -1,4 +1,4 @@
-from Settings import Cad
+from Estructuras_Datos.Settings import Cad
 from Canciones.Arbol_Binario import ArbolBinario
 from Canciones.SQL import SQL
 
