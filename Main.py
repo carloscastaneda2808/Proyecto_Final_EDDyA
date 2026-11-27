@@ -1,6 +1,7 @@
 from Estructuras_Datos.Settings import Cad
 from Canciones.Arbol_Binario import ArbolBinario
 from Canciones.SQL import SQL
+from Estructuras_Datos.Lista_Double_Circular import ListaDobleCircular
 
 class Menu:
     # La variable self.arboles representa los 6 árboles
@@ -8,6 +9,28 @@ class Menu:
         self.get_input = get_input
         self.verificar = verificar
         self.arboles = arboles
+        self.funciones = {
+            # Ventana principal
+            Cad.inicio: self.inicio,
+
+            # Ventanas de inicio
+            Cad.biblioteca: self.biblioteca,
+            Cad.buscar: self.buscar,
+            Cad.crear: self.crear,
+            Cad.mostrar: self.mostrar,
+            Cad.reproducir: self.reproducir,
+            Cad.cola: self.cola,
+            Cad.siguiente: self.siguiente,
+            Cad.favoritos: self.favoritos,
+            Cad.historial: self.historial,
+            Cad.ordenar: self.ordenar,
+            Cad.aleatorio: self.aleatorio,
+
+            # Ventanas de crear
+            Cad.crear_agregar: self.crear_agregar,
+            Cad.crear_eliminar: self.crear_eliminar,
+        }
+        self.lista_reproduccion = ListaDobleCircular()
 
     def inicio(self):
         print("=== 网抑云 ===")
@@ -45,11 +68,10 @@ class Menu:
         print()
         self.arboles[Cad.id].preorden()
         self.get_input(Cad.inicio)
-        pass
 
     def buscar(self):
         print("=== Buscar ===")
-        print("0) Inicio")
+        print("0) Atrás")
         print("1) Buscar por ID")
         print("2) Buscar por nombre")
         print("3) Buscar por artista")
@@ -61,6 +83,7 @@ class Menu:
 
         match self.verificar(0, 6):
             case 0:
+                print()
                 self.get_input(Cad.inicio)
                 return
             case 1: orden, mensaje = Cad.id, "el ID"
@@ -76,19 +99,45 @@ class Menu:
         print()
 
         canciones = self.arboles[orden].buscar(dato)
-        for cancion in canciones:
-            print(f"{cancion}\n")
-        self.get_input(Cad.inicio)
-        pass
+        if len(canciones) == 1:
+            print("La canción encontrada es:")
+            print(f"\n{canciones[0]}\n")
+
+        elif len(canciones) > 1:
+            print("Las canciones encontradas son:")
+            print()
+            for cancion in canciones:
+                print(f"{cancion}\n")
+        else:
+            print("No se encontró la canción")
+            print()
+
+        self.get_input(Cad.buscar)
 
     def crear(self):
         print("=== Crear ===")
+        print("0) Atrás")
+        print("1) Agregar una canción")
+        print("2) Eliminar una canción")
+        print("3) Seleccionar una canción para reproducir")
+        print("4) Cambiar el orden de las canciones")
+
+        match self.verificar(0, 4):
+            case 0:
+                self.get_input(Cad.inicio)
+                print()
+                return
+            case 1: self.get_input(Cad.crear_agregar)
+            case 2: self.get_input(Cad.crear_eliminar)
+            case 3: self.get_input(Cad.crear_reproducir)
+            case 4: self.get_input(Cad.crear_cambiar)
+
         print()
-        self.get_input(Cad.inicio)
         pass
 
     def mostrar(self):
         print("=== Mostrar ===")
+        self.lista_reproduccion.mostrar_adelante()
         print()
         self.get_input(Cad.inicio)
         pass
@@ -136,19 +185,123 @@ class Menu:
         pass
 
     def update(self, state):
-        match state:
-            case Cad.inicio: self.inicio()
-            case Cad.biblioteca: self.biblioteca()
-            case Cad.buscar: self.buscar()
-            case Cad.crear: self.crear()
-            case Cad.mostrar: self.mostrar()
-            case Cad.reproducir: self.reproducir()
-            case Cad.cola: self.cola()
-            case Cad.siguiente: self.siguiente()
-            case Cad.favoritos: self.favoritos()
-            case Cad.historial: self.historial()
-            case Cad.ordenar: self.ordenar()
-            case Cad.aleatorio: self.aleatorio()
+        funcion = self.funciones.get(state)
+        if funcion:
+            funcion()
+
+    def crear_agregar(self):
+        print("=== Agregar una Canción ===")
+        print("0) Atrás")
+        print("1) Buscar por ID")
+        print("2) Buscar por nombre")
+        print("3) Buscar por artista")
+        print("4) Buscar por álbum")
+        print("5) Buscar por género")
+        print("6) Buscar por duración")
+        print()
+        orden, mensaje = "", "el dato"
+
+        match self.verificar(0, 6):
+            case 0:
+                print()
+                self.get_input(Cad.crear)
+                return
+            case 1: orden, mensaje = Cad.id, "el ID"
+            case 2: orden, mensaje = Cad.nombre, "el nombre"
+            case 3: orden, mensaje = Cad.artista, "el artista"
+            case 4: orden, mensaje = Cad.album, "el álbum"
+            case 5: orden, mensaje = Cad.genero, "el género"
+            case 6: orden, mensaje = Cad.duracion, "la duración"
+
+        print("=== Dato ===")
+        print(f"Proporciona {mensaje} para buscar la canción")
+        dato = input("> ")
+        print()
+
+        canciones = self.arboles[orden].buscar(dato)
+        cancion = None
+
+        if len(canciones) == 1:
+            print("La canción encontrada es:")
+            print(f"\n{canciones[0]}\n")
+            cancion = canciones[0]
+
+        elif len(canciones) > 1:
+            print("=== Elegir canción ===")
+            for i in range(len(canciones)):
+                print(f"{i+1}) {canciones[i].str_nombre()}\n")
+
+            print("Varias canciones comparten ese dato")
+            print("Elige una canción")
+            cancion = canciones[self.verificar(1, len(canciones), "> ")]
+
+        else:
+            print("No se encontró la canción")
+
+        if cancion is not None:
+            self.lista_reproduccion.agregar_inicio(cancion.datos.values())
+            print("La canción se añadió a la lista de reproducción")
+
+        print()
+        self.get_input(Cad.crear)
+
+    def crear_eliminar(self):
+        print("=== Eliminar una Canción ===")
+        print("0) Atrás")
+        print("1) Buscar por ID")
+        print("2) Buscar por nombre")
+        print("3) Buscar por artista")
+        print("4) Buscar por álbum")
+        print("5) Buscar por género")
+        print("6) Buscar por duración")
+        print()
+        orden, mensaje = "", "el dato"
+
+        match self.verificar(0, 6):
+            case 0:
+                print()
+                self.get_input(Cad.crear)
+                return
+            case 1: orden, mensaje = Cad.id, "el ID"
+            case 2: orden, mensaje = Cad.nombre, "el nombre"
+            case 3: orden, mensaje = Cad.artista, "el artista"
+            case 4: orden, mensaje = Cad.album, "el álbum"
+            case 5: orden, mensaje = Cad.genero, "el género"
+            case 6: orden, mensaje = Cad.duracion, "la duración"
+
+        print("=== Dato ===")
+        print(f"Proporciona {mensaje} para buscar la canción")
+        dato = input("> ")
+        print()
+
+        canciones = self.arboles[orden].buscar(dato)
+        cancion = None
+
+        if len(canciones) == 1:
+            print("La canción encontrada es:")
+            print(f"\n{canciones[0]}\n")
+            cancion = canciones[0]
+
+        elif len(canciones) > 1:
+            print("=== Elegir canción ===")
+            for i in range(len(canciones)):
+                print(f"{i+1}) {canciones[i].str_nombre()}\n")
+
+            print("Varias canciones comparten ese dato")
+            print("Elige una canción")
+            cancion = canciones[self.verificar(1, len(canciones), "> ")]
+
+        else:
+            print("No se encontró la canción")
+
+        if cancion is not None:
+            if self.lista_reproduccion.eliminar(cancion.datos.values()):
+                print("La canción se elimino de la lista de reproducción")
+            else:
+                print("La canción no pertenecía a la lista de reproducción")
+
+        print()
+        self.get_input(Cad.crear)
 
 class Main:
     def __init__(self):
@@ -156,7 +309,8 @@ class Main:
         self.running = True
         self.windows = [Cad.inicio, Cad.biblioteca, Cad.buscar, Cad.crear,
                         Cad.mostrar, Cad.reproducir, Cad.cola, Cad.siguiente,
-                        Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio]
+                        Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
+                        Cad.crear_agregar, Cad.crear_eliminar]
         self.sql = SQL()
         self.menu = Menu(self.get_input, self.verificar, self.import_sql())
 
@@ -164,10 +318,8 @@ class Main:
         if data == Cad.salir:
             self.running = False
 
-        for w in self.windows:
-            if data == w:
-                self.state = data
-                break
+        if data in self.windows:
+            self.state = data
 
     # Función que carga las canciones de la base de datos en 6 árboles, cada arbol tiene
     # distinto tipo en self.orden, los cuales son: id, nombre, artista, album, género y duración

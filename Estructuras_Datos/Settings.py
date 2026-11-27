@@ -1,5 +1,7 @@
 class Cad:
     salir = "salir"
+
+    # ventanas
     inicio = "inicio"
     biblioteca = "biblioteca"
     buscar = "buscar"
@@ -12,9 +14,17 @@ class Cad:
     historial = "historial"
     ordenar = "ordenar"
     aleatorio = "aleatorio"
+
+    # Datos de las canciones
     id = "id"
     nombre = "nombre"
     artista = "artista"
     album = "album"
     genero = "genero"
     duracion = "duracion"
+
+    # ventanas de la ventana crear
+    crear_agregar = "crear_agregar"
+    crear_eliminar = "crear_eliminar"
+    crear_reproducir = "crear_reproducir"
+    crear_cambiar = "crear_cambiar"
