@@ -2,7 +2,6 @@ from Estructuras_Datos.Settings import Cad
 from Canciones.Arbol_Binario import ArbolBinario
 from Canciones.SQL import SQL
 from Estructuras_Datos.Lista_Double_Circular import ListaDobleCircular
-from Estructuras_Datos.Sort import Sort
 
 class Menu:
     # La variable self.arboles representa los 6 árboles
@@ -407,7 +406,7 @@ class Menu:
             case 6: orden, mensaje = Cad.duracion, "la duración"
 
         canciones = self.arboles[orden]
-        sort = Sort()
+        cancion = []
 
         print("=== Ordenar canciones ==")
         print("0) Atrás")
@@ -426,9 +425,27 @@ class Menu:
                             self.get_input(Cad.lista_de_reproduccion)
                             return
                         case 1:
-                            sort.bubble_sort(canciones, True)
+
+                                for i in range(len(canciones)):
+
+                                    for j in range(len(canciones) - i - 1):
+
+                                        if canciones[j].datos[orden] > canciones[j + 1].datos[orden]:
+                                            aux = canciones[j]
+                                            canciones[j] = canciones[j + 1]
+                                            canciones[j + 1] = aux
+
                         case 2:
-                            sort.bubble_sort(canciones, False)
+
+                            for i in range(len(canciones)):
+
+                                for j in range(len(canciones) - i - 1):
+
+                                    if canciones[j].datos[orden] < canciones[j + 1].datos[orden]:
+                                        aux = canciones[j]
+                                        canciones[j] = canciones[j + 1]
+                                        canciones[j + 1] = aux
+
 
 
             print("La canción ya esta ordenada")
