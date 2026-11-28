@@ -403,7 +403,6 @@ class Menu:
             case 6: orden, mensaje = Cad.duracion, "la duración"
 
         canciones = self.arboles[orden]
-        cancion = []
         sort = Sort()
 
         print("=== Ordenar canciones ==")
@@ -411,20 +410,25 @@ class Menu:
         print("1) Minimo a maximo")
         print("2) Maximo a minimo")
 
+        if len(canciones) == 1:
+            print("La canción ya esta ordenada")
+            print(canciones)
 
-        match self.verificar(0, 2):
-                    case 0:
-                        print()
-                        self.get_input(Cad.lista_de_reproduccion)
-                        return
-                    case 1:
-                        sort.bubble_sort(cancion, True)
-                    case 2:
-                        sort.bubble_sort(cancion, False)
+        else:
+
+            match self.verificar(0, 2):
+                        case 0:
+                            print()
+                            self.get_input(Cad.lista_de_reproduccion)
+                            return
+                        case 1:
+                            sort.bubble_sort(canciones, True)
+                        case 2:
+                            sort.bubble_sort(canciones, False)
 
 
-        print("La canción ya esta ordenada")
-        print(cancion)
+            print("La canción ya esta ordenada")
+            print(canciones)
 
 
         print()
