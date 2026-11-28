@@ -16,7 +16,7 @@ class Menu:
             # Ventanas de inicio
             Cad.biblioteca: self.biblioteca,
             Cad.buscar: self.buscar,
-            Cad.lista_de_reproducccion: self.lista_de_reproduccion,
+            Cad.lista_de_reproduccion: self.lista_de_reproduccion,
             Cad.mostrar: self.mostrar,
             Cad.reproducir: self.reproducir,
             Cad.cola: self.cola,
@@ -39,7 +39,7 @@ class Menu:
         print("0) Salir")
         print("1) Mostrar biblioteca")
         print("2) Buscar canción")
-        print("3) Lista_de_reproducccion")
+        print("3) Lista_de_reproduccion")
         print("4) Mostrar lista de reproducción")
         print("5) Reproducir")
         print("6) Agregar a cola")
@@ -53,7 +53,7 @@ class Menu:
             case 0: self.get_input(Cad.salir)
             case 1: self.get_input(Cad.biblioteca)
             case 2: self.get_input(Cad.buscar)
-            case 3: self.get_input(Cad.lista_de_reproducccion)
+            case 3: self.get_input(Cad.lista_de_reproduccion)
             case 4: self.get_input(Cad.mostrar)
             case 5: self.get_input(Cad.reproducir)
             case 6: self.get_input(Cad.cola)
@@ -206,7 +206,7 @@ class Menu:
         match self.verificar(0, 6):
             case 0:
                 print()
-                self.get_input(Cad.lista_de_reproducccion)
+                self.get_input(Cad.lista_de_reproduccion)
                 return
             case 1: orden, mensaje = Cad.id, "el ID"
             case 2: orden, mensaje = Cad.nombre, "el nombre"
@@ -248,7 +248,7 @@ class Menu:
             print("La canción se añadió a la lista de reproducción")
 
         print()
-        self.get_input(Cad.lista_de_reproducccion)
+        self.get_input(Cad.lista_de_reproduccion)
 
     def crear_eliminar(self):
         print("=== Eliminar una Canción ===")
@@ -265,7 +265,7 @@ class Menu:
         match self.verificar(0, 6):
             case 0:
                 print()
-                self.get_input(Cad.lista_de_reproducccion)
+                self.get_input(Cad.lista_de_reproduccion)
                 return
             case 1: orden, mensaje = Cad.id, "el ID"
             case 2: orden, mensaje = Cad.nombre, "el nombre"
@@ -327,7 +327,7 @@ class Menu:
         match self.verificar(0, 6):
             case 0:
                 print()
-                self.get_input(Cad.lista_de_reproducccion)
+                self.get_input(Cad.lista_de_reproduccion)
                 return
             case 1: orden, mensaje = Cad.id, "el ID"
             case 2: orden, mensaje = Cad.nombre, "el nombre"
@@ -371,9 +371,10 @@ class Menu:
         self.cancionReproducir = cancion
 
         print()
-        self.get_input(Cad.lista_de_reproducccion)
+        self.get_input(Cad.lista_de_reproduccion)
 
     def cambiar_orden(self):
+        pass
 
 
 
@@ -419,7 +420,7 @@ class Main:
     def __init__(self):
         self.state = Cad.inicio
         self.running = True
-        self.windows = [Cad.inicio, Cad.biblioteca, Cad.buscar, Cad.lista_de_reproducccion,
+        self.windows = [Cad.inicio, Cad.biblioteca, Cad.buscar, Cad.lista_de_reproduccion,
                         Cad.mostrar, Cad.reproducir, Cad.cola, Cad.siguiente,
                         Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
                         Cad.crear_agregar, Cad.crear_eliminar]
