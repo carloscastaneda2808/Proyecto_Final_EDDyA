@@ -132,7 +132,7 @@ class Menu:
             case 1: self.get_input(Cad.crear_agregar)
             case 2: self.get_input(Cad.crear_eliminar)
             case 3: self.get_input(Cad.crear_reproducir)
-            case 4: self.get_input(Cad.crear_cambiar)
+            case 4: self.get_input(Cad.cambiar_orden)
 
         print()
         pass
@@ -374,8 +374,78 @@ class Menu:
         self.get_input(Cad.lista_de_reproduccion)
 
     def cambiar_orden(self):
-        pass
+        print("=== Cambiar el orden de las canciones ===")
 
+        self.lista_reproduccion.mostrar_adelante()
+        print()
+
+        print("=== Buscar ==")
+        print("0) Atrás")
+        print("1) Orden por ID")
+        print("2) Orden por nombre")
+        print("3) Orden por artista")
+        print("4) Orden por álbum")
+        print("5) Orden por género")
+        print("6) orden por duración")
+        print()
+        orden, mensaje = "", "el dato"
+
+        match self.verificar(0, 6):
+            case 0:
+                print()
+                self.get_input(Cad.lista_de_reproduccion)
+                return
+            case 1: orden, mensaje = Cad.id, "el ID"
+            case 2: orden, mensaje = Cad.nombre, "el nombre"
+            case 3: orden, mensaje = Cad.artista, "el artista"
+            case 4: orden, mensaje = Cad.album, "el álbum"
+            case 5: orden, mensaje = Cad.genero, "el género"
+            case 6: orden, mensaje = Cad.duracion, "la duración"
+
+
+        canciones = self.arboles[orden]
+        cancion = None
+
+        print("=== Ordenar del orden?? ==")
+        print("0) Atrás")
+        print("1) Minimo a maximo")
+        print("2) Maximo a minimo")
+        opcion = input("> ")
+
+        if opcion == 1:
+
+            if len(canciones) == 1:
+                print("La canción ya esta ordenada:")
+                print(f"\n{canciones[0]}\n")
+                cancion = canciones[0]
+
+        elif len(canciones) > 1:
+            print("=== Elegir canción ===")
+            for i in range(len(canciones)):
+                print(f"{i+1}) {canciones[i].str_nombre()}\n")
+
+            print("Varias canciones comparten ese dato")
+            print("Elige una canción")
+            cancion = canciones[self.verificar(1, len(canciones), "> ")]
+
+
+
+
+
+        else:
+            print("No se encontró la canción")
+
+        if cancion:
+            cancion = self.lista_reproduccion.buscarCancion(cancion.datos.values())
+            if cancion:
+                print(cancion.str_reproduccion)
+            else:
+                print("Esa canción no esta en la lista de reproducción")
+
+        self.cancionReproducir = cancion
+
+        print()
+        self.get_input(Cad.lista_de_reproduccion)
 
 
 """
@@ -435,7 +505,7 @@ class Main:
             self.state = data
 
     # Función que carga las canciones de la base de datos en 6 árboles, cada arbol tiene
-    # distinto tipo en self.orden, los cuales son: id, nombre, artista, album, género y duración
+    # distinto tipo en self. orden, los cuales son: id, nombre, artista, album, género y duración
     def import_sql(self):
         arboles = {
             Cad.id: ArbolBinario(Cad.id),

@@ -27,5 +27,5 @@ class Cad:
     crear_agregar = "crear_agregar"
     crear_eliminar = "crear_eliminar"
     crear_reproducir = "crear_reproducir"
-    crear_cambiar = "crear_cambiar"
+    cambiar_orden = "cambiar_orden"
 
