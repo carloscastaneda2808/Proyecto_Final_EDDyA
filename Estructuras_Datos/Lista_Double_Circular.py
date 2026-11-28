@@ -94,9 +94,18 @@ class ListaDobleCircular:
 
     def eliminar(self, datos):
         nodo = Nodo(*datos)
-        if self.pertenece(nodo):
-            self.eliminar_funcion(nodo)
-            return True
+        actual = self.head
+
+        while True:
+            if actual.comparar(nodo):
+                self.eliminar_funcion(actual)
+                return True
+
+            actual = actual.siguiente
+
+            if actual == self.head:
+                break
+
         return False
 
     def eliminar_funcion(self, nodo):

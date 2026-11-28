@@ -36,6 +36,7 @@ class Menu:
         self.cancionReproducir = None
 
     def inicio(self):
+
         print("=== 网抑云 ===")
         print("0) Salir")
         print("1) Mostrar biblioteca")
@@ -51,6 +52,7 @@ class Menu:
         print("11) Reproducción aleatoria")
 
         match self.verificar(0, 11):
+
             case 0: self.get_input(Cad.salir)
             case 1: self.get_input(Cad.biblioteca)
             case 2: self.get_input(Cad.buscar)
@@ -118,6 +120,7 @@ class Menu:
         self.get_input(Cad.buscar)
 
     def lista_de_reproduccion(self):
+
         print("=== Crear ===")
         print("0) Atrás")
         print("1) Agregar una canción")
@@ -126,6 +129,7 @@ class Menu:
         print("4) Cambiar el orden de las canciones")
 
         match self.verificar(0, 4):
+
             case 0:
                 self.get_input(Cad.inicio)
                 print()
@@ -502,15 +506,22 @@ class Main:
             Cad.genero: ArbolBinario(Cad.genero),
             Cad.duracion: ArbolBinario(Cad.duracion)
         }
+
         canciones = self.sql.consultar()
+
         for arbol in arboles.values():
+
             for cancion in canciones:
                 arbol.insertar(cancion)
+
         return arboles
 
     def verificar(_, menor, mayor, mensaje = None):
+
         while True:
+
             try:
+
                 if mensaje is None:
                     opcion = int(input(f"Elige opción: "))
                 else:
