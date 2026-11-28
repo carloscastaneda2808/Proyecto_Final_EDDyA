@@ -28,4 +28,5 @@ class Cad:
     crear_eliminar = "crear_eliminar"
     crear_reproducir = "crear_reproducir"
     cambiar_orden = "cambiar_orden"
+    repetir_lista = "repetir_lista"
 
