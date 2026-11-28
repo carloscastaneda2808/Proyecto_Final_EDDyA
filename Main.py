@@ -2,6 +2,7 @@ from Estructuras_Datos.Settings import Cad
 from Canciones.Arbol_Binario import ArbolBinario
 from Canciones.SQL import SQL
 from Estructuras_Datos.Lista_Double_Circular import ListaDobleCircular
+from Estructuras_Datos.Sort import Sort
 
 class Menu:
     # La variable self.arboles representa los 6 árboles
@@ -379,7 +380,6 @@ class Menu:
         self.lista_reproduccion.mostrar_adelante()
         print()
 
-        print("=== Buscar ==")
         print("0) Atrás")
         print("1) Orden por ID")
         print("2) Orden por nombre")
@@ -402,47 +402,30 @@ class Menu:
             case 5: orden, mensaje = Cad.genero, "el género"
             case 6: orden, mensaje = Cad.duracion, "la duración"
 
-
         canciones = self.arboles[orden]
-        cancion = None
+        cancion = []
+        sort = Sort()
 
-        print("=== Ordenar del orden?? ==")
+        print("=== Ordenar canciones ==")
         print("0) Atrás")
         print("1) Minimo a maximo")
         print("2) Maximo a minimo")
-        opcion = input("> ")
-
-        if opcion == 1:
-
-            if len(canciones) == 1:
-                print("La canción ya esta ordenada:")
-                print(f"\n{canciones[0]}\n")
-                cancion = canciones[0]
-
-        elif len(canciones) > 1:
-            print("=== Elegir canción ===")
-            for i in range(len(canciones)):
-                print(f"{i+1}) {canciones[i].str_nombre()}\n")
-
-            print("Varias canciones comparten ese dato")
-            print("Elige una canción")
-            cancion = canciones[self.verificar(1, len(canciones), "> ")]
 
 
+        match self.verificar(0, 2):
+                    case 0:
+                        print()
+                        self.get_input(Cad.lista_de_reproduccion)
+                        return
+                    case 1:
+                        sort.bubble_sort(cancion, True)
+                    case 2:
+                        sort.bubble_sort(cancion, False)
 
 
+        print("La canción ya esta ordenada")
+        print(cancion)
 
-        else:
-            print("No se encontró la canción")
-
-        if cancion:
-            cancion = self.lista_reproduccion.buscarCancion(cancion.datos.values())
-            if cancion:
-                print(cancion.str_reproduccion)
-            else:
-                print("Esa canción no esta en la lista de reproducción")
-
-        self.cancionReproducir = cancion
 
         print()
         self.get_input(Cad.lista_de_reproduccion)
