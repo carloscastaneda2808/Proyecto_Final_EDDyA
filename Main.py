@@ -420,32 +420,31 @@ class Menu:
         else:
 
             match self.verificar(0, 2):
-                        case 0:
-                            print()
-                            self.get_input(Cad.lista_de_reproduccion)
-                            return
-                        case 1:
+                case 0:
+                    print()
+                    self.get_input(Cad.lista_de_reproduccion)
+                    return
+                case 1:
 
-                                for i in range(len(canciones)):
+                        for i in range(len(canciones)):
 
-                                    for j in range(len(canciones) - i - 1):
+                            for j in range(len(canciones) - i - 1):
 
-                                        if canciones[j].datos[orden] > canciones[j + 1].datos[orden]:
-                                            aux = canciones[j]
-                                            canciones[j] = canciones[j + 1]
-                                            canciones[j + 1] = aux
+                                if canciones[j].datos[orden] > canciones[j + 1].datos[orden]:
+                                    aux = canciones[j]
+                                    canciones[j] = canciones[j + 1]
+                                    canciones[j + 1] = aux
 
-                        case 2:
+                case 2:
 
-                            for i in range(len(canciones)):
+                    for i in range(len(canciones)):
 
-                                for j in range(len(canciones) - i - 1):
+                        for j in range(len(canciones) - i - 1):
 
-                                    if canciones[j].datos[orden] < canciones[j + 1].datos[orden]:
-                                        aux = canciones[j]
-                                        canciones[j] = canciones[j + 1]
-                                        canciones[j + 1] = aux
-
+                            if canciones[j].datos[orden] < canciones[j + 1].datos[orden]:
+                                aux = canciones[j]
+                                canciones[j] = canciones[j + 1]
+                                canciones[j + 1] = aux
 
 
             print("La canción ya esta ordenada")
