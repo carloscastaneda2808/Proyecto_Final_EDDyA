@@ -48,13 +48,12 @@ class Menu:
         print("2) Buscar canción")
         print("3) Lista_de_reproduccion")
         print("4) Mostrar lista de reproducción")
-        print("5) Reproducir")
-        print("6) Agregar a cola")
-        print("7) Agregar a siguiente (inmediato)")
-        print("8) Favoritos")
-        print("9) Historial")
-        print("10) Ordenar canciones")
-        print("11) Reproducción aleatoria")
+        print("5) Agregar a cola")
+        print("6) Agregar a siguiente (inmediato)")
+        print("7) Favoritos")
+        print("8) Historial")
+        print("9) Ordenar canciones")
+        print("10) Reproducción aleatoria")
 
         match self.verificar(0, 11):
 
@@ -63,13 +62,12 @@ class Menu:
             case 2: self.get_input(Cad.buscar)
             case 3: self.get_input(Cad.lista_de_reproduccion)
             case 4: self.get_input(Cad.mostrar)
-            case 5: self.get_input(Cad.reproducir)
-            case 6: self.get_input(Cad.cola)
-            case 7: self.get_input(Cad.siguiente)
-            case 8: self.get_input(Cad.favoritos)
-            case 9: self.get_input(Cad.historial)
-            case 10: self.get_input(Cad.ordenar)
-            case 11: self.get_input(Cad.aleatorio)
+            case 5: self.get_input(Cad.cola)
+            case 6: self.get_input(Cad.siguiente)
+            case 7: self.get_input(Cad.favoritos)
+            case 8: self.get_input(Cad.historial)
+            case 9: self.get_input(Cad.ordenar)
+            case 10: self.get_input(Cad.aleatorio)
 
         print()
 
@@ -124,6 +122,8 @@ class Menu:
 
         self.get_input(Cad.buscar)
 
+    # ===============  lista de reproduccion  ======================
+
     def lista_de_reproduccion(self):
 
         print("=== Crear ===")
@@ -132,6 +132,7 @@ class Menu:
         print("2) Eliminar una canción")
         print("3) Seleccionar una canción para reproducir")
         print("4) Cambiar el orden de las canciones")
+        print("5) Reproducir")
 
         match self.verificar(0, 4):
 
@@ -143,115 +144,10 @@ class Menu:
             case 2: self.get_input(Cad.crear_eliminar)
             case 3: self.get_input(Cad.crear_reproducir)
             case 4: self.get_input(Cad.cambiar_orden)
+            case 5: self.get_input(Cad.reproducir)
 
         print()
         pass
-
-    def mostrar(self):
-        print("=== Mostrar ===")
-        self.lista_reproduccion.mostrar_adelante()
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
-    def reproducir(self, orden = None):
-        print("=== Reproducir ===")
-        print()
-
-        if self.lista_reproduccion.head == None:
-            print("No hay canciones en la lista de reproducción")
-            print()
-            self.get_input(Cad.inicio)
-            return
-
-        if orden == None:
-            cancion = self.lista_reproduccion.head
-        else:
-            cancion = orden
-
-        print(cancion.reproduccion())
-        print()
-        if self.estado_repetir_lista == False:
-            print("Repetición de canciones desactivada")
-        else:
-            print("Repetición de canciones activada")
-
-        print()
-        print("0) Atrás")
-        print("1) Cambiar estado de repetición")
-        print("2) Siguiente canción")
-
-        match self.verificar(0, 2):
-            case 0:
-
-                print()
-                self.get_input(Cad.inicio)
-                return
-
-            case 1:
-
-                if self.estado_repetir_lista == False:
-                    self.estado_repetir_lista = True
-                else:
-                    self.estado_repetir_lista = False
-
-            case 2:
-
-                if self.estado_repetir_lista == True:
-
-                    if cancion.siguiente != cancion:
-                        cancion = cancion.siguiente
-
-                else:
-                    if cancion.siguiente != self.lista_reproduccion.head:
-                        cancion = cancion.siguiente
-                    else:
-                        print("No hay más canciones en la lista.")
-
-        return self.reproducir(cancion)
-
-
-
-    def cola(self):
-        print("=== Cola ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
-    def siguiente(self):
-        print("=== Siguiente ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
-    def favoritos(self):
-        print("=== Favoritos ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
-    def historial(self):
-        print("=== Historial ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
-    def ordenar(self):
-        print("=== Ordenar ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
-    def aleatorio(self):
-        print("=== Aleatorio ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
-    def update(self, state):
-        funcion = self.funciones.get(state)
-        if funcion:
-            funcion()
 
     def crear_agregar(self):
         print("=== Agregar una Canción ===")
@@ -371,6 +267,13 @@ class Menu:
         print()
         self.get_input(Cad.lista_de_reproduccion)
 
+    def mostrar(self):
+        print("=== Mostrar ===")
+        self.lista_reproduccion.mostrar_adelante()
+        print()
+        self.get_input(Cad.inicio)
+        pass
+
     def crear_reproducir(self):
         print("=== Reproducir cancion ===")
         self.lista_reproduccion.mostrar_adelante()
@@ -485,14 +388,14 @@ class Menu:
                     return
                 case 1:
 
-                        for i in range(len(canciones)):
+                    for i in range(len(canciones)):
 
-                            for j in range(len(canciones) - i - 1):
+                        for j in range(len(canciones) - i - 1):
 
-                                if canciones[j].datos[orden] > canciones[j + 1].datos[orden]:
-                                    aux = canciones[j]
-                                    canciones[j] = canciones[j + 1]
-                                    canciones[j + 1] = aux
+                            if canciones[j].datos[orden] > canciones[j + 1].datos[orden]:
+                                aux = canciones[j]
+                                canciones[j] = canciones[j + 1]
+                                canciones[j + 1] = aux
 
                 case 2:
 
@@ -521,6 +424,105 @@ class Menu:
 
         print()
         self.get_input(Cad.lista_de_reproduccion)
+
+    def reproducir(self, orden = None):
+        print("=== Reproducir ===")
+        print()
+
+        if self.lista_reproduccion.head == None:
+            print("No hay canciones en la lista de reproducción")
+            print()
+            self.get_input(Cad.inicio)
+            return
+
+        if orden == None:
+            cancion = self.lista_reproduccion.head
+        else:
+            cancion = orden
+
+        print(cancion.reproduccion())
+        print()
+        if self.estado_repetir_lista == False:
+            print("Repetición de canciones desactivada")
+        else:
+            print("Repetición de canciones activada")
+
+        print()
+        print("0) Atrás")
+        print("1) Cambiar estado de repetición")
+        print("2) Siguiente canción")
+
+        match self.verificar(0, 2):
+            case 0:
+
+                print()
+                self.get_input(Cad.inicio)
+                return
+
+            case 1:
+
+                if self.estado_repetir_lista == False:
+                    self.estado_repetir_lista = True
+                else:
+                    self.estado_repetir_lista = False
+
+            case 2:
+
+                if self.estado_repetir_lista == True:
+
+                    if cancion.siguiente != cancion:
+                        cancion = cancion.siguiente
+
+                else:
+                    if cancion.siguiente != self.lista_reproduccion.head:
+                        cancion = cancion.siguiente
+                    else:
+                        print("No hay más canciones en la lista.")
+
+        return self.reproducir(cancion)
+
+    # ==================  Cola de reproducción  =========================
+
+    def cola(self):
+        print("=== Cola ===")
+        print()
+        self.get_input(Cad.inicio)
+        pass
+
+    def siguiente(self):
+        print("=== Siguiente ===")
+        print()
+        self.get_input(Cad.inicio)
+        pass
+
+    def favoritos(self):
+        print("=== Favoritos ===")
+        print()
+        self.get_input(Cad.inicio)
+        pass
+
+    def historial(self):
+        print("=== Historial ===")
+        print()
+        self.get_input(Cad.inicio)
+        pass
+
+    def ordenar(self):
+        print("=== Ordenar ===")
+        print()
+        self.get_input(Cad.inicio)
+        pass
+
+    def aleatorio(self):
+        print("=== Aleatorio ===")
+        print()
+        self.get_input(Cad.inicio)
+        pass
+
+    def update(self, state):
+        funcion = self.funciones.get(state)
+        if funcion:
+            funcion()
 
 
 """
