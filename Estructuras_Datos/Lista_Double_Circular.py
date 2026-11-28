@@ -19,6 +19,10 @@ class Nodo:
     def str_nombre(self):
         return f"{self.datos[Cad.nombre]}"
 
+    def reproduccion(self):
+        return (f"Reproduciendo: ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
+                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+
     def __str__(self):
         return (f"ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
                 f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
@@ -29,9 +33,9 @@ class ListaDobleCircular:
         self.tail = None
 
     def agregar_inicio(self, datos):
-        self.funcion_agregar_inicio(Nodo(*datos))
+        self.agregar_inicio_funcion(Nodo(*datos))
 
-    def funcion_agregar_inicio(self, nodo):
+    def agregar_inicio_funcion(self, nodo):
         nuevo = nodo
         if self.head is None:
             self.head = self.tail = nuevo
@@ -47,9 +51,9 @@ class ListaDobleCircular:
             self.head = nuevo
 
     def agregar_final(self, datos):
-        self.funcion_agregar_final(Nodo(*datos))
+        self.agregar_final_funcion(Nodo(*datos))
     
-    def funcion_agregar_final(self, nodo):
+    def agregar_final_funcion(self, nodo):
         nuevo = nodo
         if self.head is None:
             self.head = self.tail = nuevo
@@ -90,12 +94,12 @@ class ListaDobleCircular:
 
     def eliminar(self, datos):
         nodo = Nodo(*datos)
-        if self._pertenece(nodo):
-            self._eliminar(nodo)
+        if self.pertenece(nodo):
+            self.eliminar_funcion(nodo)
             return True
         return False
 
-    def _eliminar(self, nodo):
+    def eliminar_funcion(self, nodo):
         if self.head == self.tail:
             self.head = self.tail = None
             
@@ -113,16 +117,31 @@ class ListaDobleCircular:
                 self.tail = nodo.anterior
                 self.tail.siguiente = self.head
 
-    def _pertenece(self, nodo):
-        pertenece = False
+    def buscarCancion(self, datos):
+
+        if self.head is not None:
+            actual = self.head
+            while True:
+                if actual.comparar(Nodo(*datos)):
+                    return actual
+
+                actual = actual.siguiente
+
+                if actual == self.head:
+                    break
+
+        return None
+
+    def pertenece(self, nodo):
+        pert = False
 
         if self.head is not None:
             actual = self.head
             while True:
                 if actual.comparar(nodo):
-                    pertenece = True
+                    pert = True
                     break
                 actual = actual.siguiente
                 if actual == self.head:
                     break
-        return pertenece
+        return pert

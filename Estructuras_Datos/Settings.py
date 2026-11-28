@@ -5,7 +5,7 @@ class Cad:
     inicio = "inicio"
     biblioteca = "biblioteca"
     buscar = "buscar"
-    crear = "crear"
+    lista_de_reproduccion = "lista_de_reproduccion"
     mostrar = "mostrar"
     reproducir = "reproducir"
     cola = "cola"
@@ -28,3 +28,4 @@ class Cad:
     crear_eliminar = "crear_eliminar"
     crear_reproducir = "crear_reproducir"
     crear_cambiar = "crear_cambiar"
+
