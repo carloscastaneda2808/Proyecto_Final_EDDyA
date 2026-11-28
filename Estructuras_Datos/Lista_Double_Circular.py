@@ -29,9 +29,9 @@ class ListaDobleCircular:
         self.tail = None
 
     def agregar_inicio(self, datos):
-        self._agregar_inicio(Nodo(*datos))
+        self.funcion_agregar_inicio(Nodo(*datos))
 
-    def _agregar_inicio(self, nodo):
+    def funcion_agregar_inicio(self, nodo):
         nuevo = nodo
         if self.head is None:
             self.head = self.tail = nuevo
@@ -47,9 +47,9 @@ class ListaDobleCircular:
             self.head = nuevo
 
     def agregar_final(self, datos):
-        self._agregar_final(Nodo(*datos))
+        self.funcion_agregar_final(Nodo(*datos))
     
-    def _agregar_final(self, nodo):
+    def funcion_agregar_final(self, nodo):
         nuevo = nodo
         if self.head is None:
             self.head = self.tail = nuevo
