@@ -484,7 +484,7 @@ class Menu:
                     self.get_input(Cad.reproducir)
                     return
 
-
+                cancion = self.cancionReproducir
 
                 if self.estado_repetir_lista == True:
 
@@ -511,6 +511,8 @@ class Menu:
                     self.get_input(Cad.reproducir)
                     return
 
+                cancion = self.cancionReproducir
+
                 if self.estado_repetir_lista == True:
 
                     if cancion.anterior != cancion:
@@ -526,11 +528,11 @@ class Menu:
 
             case 4:
 
-                if cancion == None:
+                if self.cancionReproducir == None:
                     print("No hay canción o lista de canciónes que esta reproduciendo")
                     self.get_input(Cad.reproducir)
                     return
-
+                
                 cancion = self.cancionReproducir
                 print(cancion.reproduccion())
                 print()
