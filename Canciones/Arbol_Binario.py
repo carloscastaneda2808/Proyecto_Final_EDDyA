@@ -144,6 +144,17 @@ class ArbolBinario:
             print(f"{raiz}\n")
             self.inorden_recursivo(raiz.derecho)
 
+    def inorden_guardar_lista(self):
+        canciones = []
+        self.inorden_guardar_lista_recursivo(self.raiz, canciones)
+        return canciones
+
+    def inorden_guardar_lista_recursivo(self, raiz, canciones):
+        if raiz is not None:
+            self.inorden_guardar_lista_recursivo(raiz.izquierdo, canciones)
+            canciones.append(raiz)
+            self.inorden_guardar_lista_recursivo(raiz.derecho, canciones)
+
     def postorden(self):
         self.postorden_recursivo(self.raiz)
 
