@@ -134,7 +134,7 @@ class Menu:
         print("4) Cambiar el orden de las canciones")
         print("5) Reproducir")
 
-        match self.verificar(0, 4):
+        match self.verificar(0, 5):
 
             case 0:
                 self.get_input(Cad.inicio)
@@ -429,18 +429,18 @@ class Menu:
         print("=== Reproducir ===")
         print()
 
-        if self.lista_reproduccion.head == None:
-            print("No hay canciones en la lista de reproducción")
-            print()
-            self.get_input(Cad.inicio)
-            return
+        print("0) Atrás")
+        print("1) Reproducir la canción actual")
+        print("2) Pasar a la siguiente canción")
+        print("3) Regresar a la canción anterior")
+        print("4) Consultar cuál es la canción que se encuentra actualmente en reproducción.")
+        print("5) Cambiar estado de repetición")
 
         if orden == None:
-            cancion = self.lista_reproduccion.head
+            cancion = None
         else:
             cancion = orden
 
-        print(cancion.reproduccion())
         print()
         if self.estado_repetir_lista == False:
             print("Repetición de canciones desactivada")
@@ -448,11 +448,9 @@ class Menu:
             print("Repetición de canciones activada")
 
         print()
-        print("0) Atrás")
-        print("1) Cambiar estado de repetición")
-        print("2) Siguiente canción")
 
-        match self.verificar(0, 2):
+        match self.verificar(0, 5):
+
             case 0:
 
                 print()
@@ -461,12 +459,32 @@ class Menu:
 
             case 1:
 
-                if self.estado_repetir_lista == False:
-                    self.estado_repetir_lista = True
+                if self.lista_reproduccion.head == None:
+                    print("No hay canciones en la lista de reproducción")
+                    print()
+                    self.get_input(Cad.reproducir)
+                    return
+
+                if self.cancionReproducir == None:
+                    cancion = self.lista_reproduccion.head
+                    self.cancionReproducir = cancion
+
                 else:
-                    self.estado_repetir_lista = False
+                    cancion = self.cancionReproducir
 
             case 2:
+
+                if self.cancionReproducir == None:
+                    print("No hay canción o lista de canciónes que esta reproduciendo")
+                    self.get_input(Cad.reproducir)
+                    return
+
+                if self.cancionReproducir.siguiente == None:
+                    print("No hay una canción siguiente")
+                    self.get_input(Cad.reproducir)
+                    return
+
+
 
                 if self.estado_repetir_lista == True:
 
@@ -477,10 +495,56 @@ class Menu:
                     if cancion.siguiente != self.lista_reproduccion.head:
                         cancion = cancion.siguiente
                     else:
-                        print("No hay más canciones en la lista.")
+                        print("No hay una canción siguiente")
+
+                self.cancionReproducir = cancion
+
+            case 3:
+
+                if self.cancionReproducir == None:
+                    print("No hay canción o lista de canciónes que esta reproduciendo")
+                    self.get_input(Cad.reproducir)
+                    return
+
+                if self.cancionReproducir.anterior == None:
+                    print("No hay una canción anterior")
+                    self.get_input(Cad.reproducir)
+                    return
+
+                if self.estado_repetir_lista == True:
+
+                    if cancion.anterior != cancion:
+                        cancion = cancion.anterior
+
+                else:
+                    if cancion.anterior != self.lista_reproduccion.tail:
+                        cancion = cancion.anterior
+                    else:
+                        print("No hay una canción anterior")
+
+                self.cancionReproducir = cancion
+
+            case 4:
+
+                if cancion == None:
+                    print("No hay canción o lista de canciónes que esta reproduciendo")
+                    self.get_input(Cad.reproducir)
+                    return
+
+                cancion = self.cancionReproducir
+                print(cancion.reproduccion())
+                print()
+
+
+            case 5:
+
+                    if self.estado_repetir_lista == False:
+                        self.estado_repetir_lista = True
+                    else:
+                        self.estado_repetir_lista = False
+
 
         return self.reproducir(cancion)
-
     # ==================  Cola de reproducción  =========================
 
     def cola(self):
