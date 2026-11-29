@@ -671,7 +671,7 @@ class Main:
         self.windows = [Cad.inicio, Cad.biblioteca, Cad.buscar, Cad.lista_de_reproduccion,
                         Cad.mostrar, Cad.reproducir, Cad.cola, Cad.siguiente,
                         Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
-                        Cad.crear_agregar, Cad.crear_eliminar]
+                        Cad.crear_agregar, Cad.crear_reproducir, Cad.crear_eliminar]
         self.sql = SQL()
         self.menu = Menu(self.get_input, self.verificar, self.import_sql())
 
