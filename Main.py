@@ -43,10 +43,10 @@ class Menu:
     def inicio(self):
 
         print("=== 网抑云 ===")
-        print("0) Salir")
+        print("0) Cerrar")
         print("1) Mostrar biblioteca")
         print("2) Buscar canción")
-        print("3) Lista_de_reproduccion")
+        print("3) Lista de reproducción")
         print("4) Mostrar lista de reproducción")
         print("5) Agregar a cola")
         print("6) Agregar a siguiente (inmediato)")
@@ -532,7 +532,7 @@ class Menu:
                     print("No hay canción o lista de canciónes que esta reproduciendo")
                     self.get_input(Cad.reproducir)
                     return
-                
+
                 cancion = self.cancionReproducir
                 print(cancion.reproduccion())
                 print()
@@ -547,6 +547,7 @@ class Menu:
 
 
         return self.reproducir(cancion)
+
     # ==================  Cola de reproducción  =========================
 
     def cola(self):

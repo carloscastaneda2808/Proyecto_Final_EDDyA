@@ -23,7 +23,7 @@ class Cad:
     genero = "genero"
     duracion = "duracion"
 
-    # ventanas de la ventana crear
+    # ventanas de la Lista de reproducción
     crear_agregar = "crear_agregar"
     crear_eliminar = "crear_eliminar"
     crear_reproducir = "crear_reproducir"
