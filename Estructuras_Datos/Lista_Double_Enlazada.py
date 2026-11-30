@@ -32,6 +32,7 @@ class ListaDoble:
     def __init__ (self):
         self.head = None
         self.tail = None
+        self.cantidad = 0
 
 
     def insertar_inicio(self, nodo):
