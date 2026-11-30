@@ -1,8 +1,11 @@
+import select
+
 from Canciones.Arbol_Binario import ArbolBinario
 from Canciones.SQL import SQL
 from Estructuras_Datos.Lista_Double_Circular import ListaDobleCircular
 from Estructuras_Datos.Settings import Cad
 from Estructuras_Datos.Queue import Queue
+from Estructuras_Datos.Lista_Double_Enlazada import ListaDoble
 import os
 
 
@@ -38,7 +41,10 @@ class Menu:
 
             # ventanas de cola
             Cad.agregar_a_la_cola: self.agregar_a_la_cola,
-            Cad.agregar_siguiente_cola: self.agregar_siguiente_cola
+            Cad.agregar_siguiente_cola: self.agregar_siguiente_cola,
+
+            # lista de favoritos
+            Cad.lista_favoritos: self.lista_favoritos
         }
         # La lista donde se guardan las canciones que se quieren reproducir
         self.lista_reproduccion = ListaDobleCircular()
@@ -51,6 +57,9 @@ class Menu:
 
         # cola de reproducción
         self.colaReproduccion = Queue()
+
+        # lista de favoritos
+        self.listaFavoritos = ListaDoble()
 
     def inicio(self):
 
@@ -641,7 +650,7 @@ class Menu:
         os.system('cls')
         match opcion:
             case 0:
-                self.get_input(Cad.lista_de_reproduccion)
+                self.get_input(Cad.inicio)
                 print()
                 return
 
@@ -653,7 +662,7 @@ class Menu:
                 self.get_input(Cad.agregar_siguiente_cola)
                 return
 
-        self.get_input(Cad.inicio)
+        print()
         pass
 
     def agregar_a_la_cola(self):
@@ -777,6 +786,42 @@ class Menu:
 
         print()
         self.get_input(Cad.cola)
+
+    # ===================== Lista de favoritos ===========================
+
+    def lista_favoritos(self):
+        print("=== Lista de favoritos ===")
+        print()
+
+        print("0) Atrás")
+        print("1) Agregar")
+        print("2) Eleminar")
+        print("3) Mostrar")
+        print()
+        opcion = self.verificar(0, 2)
+
+        os.system('cls')
+        match opcion:
+            case 0:
+                self.get_input(Cad.inicio)
+                print()
+                return
+
+            case 1:
+
+                return
+
+            case 2:
+
+                return
+
+            case 3:
+
+                return
+
+        print()
+        pass
+
     # ====================================================================
 
     def siguiente(self):
@@ -862,7 +907,7 @@ class Main:
                         Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
                         Cad.crear_agregar, Cad.crear_reproducir, Cad.crear_eliminar,
                         Cad.cambiar_orden, Cad.repetir_lista, Cad.agregar_a_la_cola
-                        ,Cad.agregar_siguiente_cola]
+                        ,Cad.agregar_siguiente_cola, Cad.lista_favoritos]
 
         self.sql = SQL()
         self.menu = Menu(self.get_input, self.verificar, self.import_sql())

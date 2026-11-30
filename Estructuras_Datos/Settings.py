@@ -34,3 +34,6 @@ class Cad:
     agregar_a_la_cola = "agregar_a_la_cola"
     agregar_siguiente_cola = "agregar_siguiente_cola"
 
+    # lista de favoritos
+    lista_favoritos = "lista_favoritos"
+

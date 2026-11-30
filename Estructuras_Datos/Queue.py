@@ -74,7 +74,7 @@ class Queue:
     def eleminar_inicio(self):
 
         if self.head is None:
-            print("No hay canciones guardada en la Cola de canción")
+            print("No hay canciones guardadas en la cola de canciones")
             return
 
         if self.head == self.tail:
@@ -95,7 +95,7 @@ class Queue:
     def eleminar_final(self):
 
         if self.tail is None:
-            print("No hay canciones guardadas en la cola de canciones.")
+            print("No hay canciones guardadas en la cola de canciones")
             return
 
         if self.head == self.tail:
@@ -116,7 +116,7 @@ class Queue:
     def front(self):
 
         if self.head == None:
-            print("No hay canciones guardadas en la cola de canciones.")
+            print("No hay canciones guardadas en la cola de canciones")
             return
 
         return self.head
@@ -124,7 +124,7 @@ class Queue:
     def rear(self):
 
         if self.tail == None:
-            print("No hay canciones guardadas en la cola de canciones.")
+            print("No hay canciones guardadas en la cola de canciones")
             return
 
         return self.tail
