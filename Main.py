@@ -34,7 +34,11 @@ class Menu:
             Cad.crear_eliminar: self.crear_eliminar,
             Cad.crear_reproducir: self.crear_reproducir,
             Cad.cambiar_orden: self.cambiar_orden,
-            Cad.repetir_lista: self.repetir_lista
+            Cad.repetir_lista: self.repetir_lista,
+
+            # ventanas de cola
+            Cad.agregar_a_la_cola: self.agregar_a_la_cola,
+            Cad.agregar_siguiente_cola: self.agregar_siguiente_cola
         }
         # La lista donde se guardan las canciones que se quieren reproducir
         self.lista_reproduccion = ListaDobleCircular()
@@ -632,19 +636,148 @@ class Menu:
         print("1) Agregar a la cola")
         print("2) Agregar a “siguiente”")
         print()
+        opcion = self.verificar(0, 2)
 
-        match self.verificar(0, 2):
+        os.system('cls')
+        match opcion:
+            case 0:
+                self.get_input(Cad.lista_de_reproduccion)
+                print()
+                return
+
+            case 1:
+                self.get_input(Cad.agregar_a_la_cola)
+                return
+
+            case 2:
+                self.get_input(Cad.agregar_siguiente_cola)
+                return
+
+        self.get_input(Cad.inicio)
+        pass
+
+    def agregar_a_la_cola(self):
+        print("=== Agregar una Canción ===")
+        print("0) Atrás")
+        print("1) Buscar por ID")
+        print("2) Buscar por nombre")
+        print("3) Buscar por artista")
+        print("4) Buscar por álbum")
+        print("5) Buscar por género")
+        print("6) Buscar por duración")
+        print()
+        orden, mensaje = "", "el dato"
+
+        opcion = self.verificar(0, 6)
+
+        os.system('cls')
+        match opcion:
+
             case 0:
                 print()
                 self.get_input(Cad.lista_de_reproduccion)
                 return
+            case 1: orden, mensaje = Cad.id, "el ID"
+            case 2: orden, mensaje = Cad.nombre, "el nombre"
+            case 3: orden, mensaje = Cad.artista, "el artista"
+            case 4: orden, mensaje = Cad.album, "el álbum"
+            case 5: orden, mensaje = Cad.genero, "el género"
+            case 6: orden, mensaje = Cad.duracion, "la duración"
 
-            case 1:
-                pass
+        print("=== Dato ===")
+        print(f"Proporciona {mensaje} para buscar la canción")
+        dato = input("> ")
+        print()
 
+        canciones = self.arboles[orden].buscar(dato)
+        cancion = None
 
-        self.get_input(Cad.inicio)
-        pass
+        if len(canciones) == 1:
+            print("La canción encontrada es:")
+            print(f"\n{canciones[0]}\n")
+            cancion = canciones[0]
+
+        elif len(canciones) > 1:
+            print("=== Elegir canción ===")
+            for i in range(len(canciones)):
+                print(f"{i+1}) {canciones[i].str_nombre()}\n")
+
+            print("Varias canciones comparten ese dato")
+            print("Elige una canción")
+            cancion = canciones[self.verificar(1, len(canciones), "> ")]
+
+        else:
+            print("No se encontró la canción")
+
+        if cancion is not None:
+
+            self.colaReproduccion.enqueue(cancion.datos.values())
+            print("La canción se añadió a la Cola de reproducción")
+
+        print()
+        self.get_input(Cad.cola)
+
+    def agregar_siguiente_cola(self):
+        print("=== Agregar una Canción ===")
+        print("0) Atrás")
+        print("1) Buscar por ID")
+        print("2) Buscar por nombre")
+        print("3) Buscar por artista")
+        print("4) Buscar por álbum")
+        print("5) Buscar por género")
+        print("6) Buscar por duración")
+        print()
+        orden, mensaje = "", "el dato"
+
+        opcion = self.verificar(0, 6)
+
+        os.system('cls')
+        match opcion:
+
+            case 0:
+                print()
+                self.get_input(Cad.lista_de_reproduccion)
+                return
+            case 1: orden, mensaje = Cad.id, "el ID"
+            case 2: orden, mensaje = Cad.nombre, "el nombre"
+            case 3: orden, mensaje = Cad.artista, "el artista"
+            case 4: orden, mensaje = Cad.album, "el álbum"
+            case 5: orden, mensaje = Cad.genero, "el género"
+            case 6: orden, mensaje = Cad.duracion, "la duración"
+
+        print("=== Dato ===")
+        print(f"Proporciona {mensaje} para buscar la canción")
+        dato = input("> ")
+        print()
+
+        canciones = self.arboles[orden].buscar(dato)
+        cancion = None
+
+        if len(canciones) == 1:
+            print("La canción encontrada es:")
+            print(f"\n{canciones[0]}\n")
+            cancion = canciones[0]
+
+        elif len(canciones) > 1:
+            print("=== Elegir canción ===")
+            for i in range(len(canciones)):
+                print(f"{i+1}) {canciones[i].str_nombre()}\n")
+
+            print("Varias canciones comparten ese dato")
+            print("Elige una canción")
+            cancion = canciones[self.verificar(1, len(canciones), "> ")]
+
+        else:
+            print("No se encontró la canción")
+
+        if cancion is not None:
+
+            self.colaReproduccion.enqueue_front(cancion.datos.values())
+            print("La canción se añadió a la Cola de reproducción como siguiente canción")
+
+        print()
+        self.get_input(Cad.cola)
+    # ====================================================================
 
     def siguiente(self):
         print("=== Siguiente ===")
@@ -728,7 +861,8 @@ class Main:
                         Cad.mostrar, Cad.reproducir, Cad.cola, Cad.siguiente,
                         Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
                         Cad.crear_agregar, Cad.crear_reproducir, Cad.crear_eliminar,
-                        Cad.cambiar_orden, Cad.repetir_lista]
+                        Cad.cambiar_orden, Cad.repetir_lista, Cad.agregar_a_la_cola
+                        ,Cad.agregar_siguiente_cola]
 
         self.sql = SQL()
         self.menu = Menu(self.get_input, self.verificar, self.import_sql())

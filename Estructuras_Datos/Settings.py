@@ -30,3 +30,7 @@ class Cad:
     cambiar_orden = "cambiar_orden"
     repetir_lista = "repetir_lista"
 
+    # ventanas de la cola de reproduccion
+    agregar_a_la_cola = "agregar_a_la_cola"
+    agregar_siguiente_cola = "agregar_siguiente_cola"
+
