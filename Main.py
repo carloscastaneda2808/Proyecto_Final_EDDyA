@@ -1,8 +1,10 @@
-from Estructuras_Datos.Settings import Cad
 from Canciones.Arbol_Binario import ArbolBinario
 from Canciones.SQL import SQL
 from Estructuras_Datos.Lista_Double_Circular import ListaDobleCircular
+from Estructuras_Datos.Settings import Cad
+from Estructuras_Datos.Queue import Queue
 import os
+
 
 class Menu:
     # La variable self.arboles representa los 6 árboles
@@ -36,12 +38,15 @@ class Menu:
         }
         # La lista donde se guardan las canciones que se quieren reproducir
         self.lista_reproduccion = ListaDobleCircular()
-        self.cancionReproducir = []
+        self.listaCancionReproducir = []
         self.reproduciendo = None
         self.indiceActual = 0
 
         # repetir lista
         self.estado_repetir_lista = False
+
+        # cola de reproducción
+        self.colaReproduccion = Queue()
 
     def inicio(self):
 
@@ -366,7 +371,7 @@ class Menu:
 
             if cancion:
                 print(cancion.str_reproduccion)
-                self.cancionReproducir.append(cancion)
+                self.listaCancionReproducir.append(cancion)
             else:
                 print("Esa canción no esta en la lista de reproducción")
 
@@ -461,7 +466,7 @@ class Menu:
             for cancion in canciones:
                 print(cancion.datos)
 
-        self.cancionReproducir = canciones
+        self.listaCancionReproducir = canciones
         self.indiceActual = 0
         self.reproduciendo = canciones[0]
 
@@ -539,29 +544,29 @@ class Menu:
                     self.get_input(Cad.reproducir)
                     return
 
-                if not self.cancionReproducir:
+                if not self.listaCancionReproducir:
                     actual = self.lista_reproduccion.head
 
                     while True:
-                        self.cancionReproducir.append(actual)
+                        self.listaCancionReproducir.append(actual)
                         actual = actual.siguiente
 
                         if actual == self.lista_reproduccion.head:
                             break
 
                     self.indiceActual = 0
-                    self.reproduciendo = self.cancionReproducir[0]
+                    self.reproduciendo = self.listaCancionReproducir[0]
                     cancion = self.reproduciendo
 
             case 2:
 
-                if self.cancionReproducir == []:
+                if self.listaCancionReproducir == []:
                     print()
                     print("No hay canción o lista de canciónes que esta reproduciendo")
                     self.get_input(Cad.reproducir)
                     return
 
-                if self.indiceActual == len(self.cancionReproducir) - 1:
+                if self.indiceActual == len(self.listaCancionReproducir) - 1:
 
                     if self.estado_repetir_lista == True:
                         self.indiceActual = 0
@@ -575,13 +580,13 @@ class Menu:
                 else:
                     self.indiceActual += 1
 
-                cancion = self.cancionReproducir[self.indiceActual]
+                cancion = self.listaCancionReproducir[self.indiceActual]
                 self.reproduciendo = cancion
 
 
             case 3:
 
-                if self.cancionReproducir == []:
+                if self.listaCancionReproducir == []:
                     print()
                     print("No hay canción o lista de canciónes que esta reproduciendo")
                     self.get_input(Cad.reproducir)
@@ -590,7 +595,7 @@ class Menu:
                 if self.indiceActual == 0:
 
                     if self.estado_repetir_lista == True:
-                        self.indiceActual = len(self.cancionReproducir) - 1
+                        self.indiceActual = len(self.listaCancionReproducir) - 1
 
                     else:
                         print()
@@ -601,7 +606,7 @@ class Menu:
                 else:
                     self.indiceActual -= 1
 
-                cancion = self.cancionReproducir[self.indiceActual]
+                cancion = self.listaCancionReproducir[self.indiceActual]
                 self.reproduciendo = cancion
 
             case 4:
