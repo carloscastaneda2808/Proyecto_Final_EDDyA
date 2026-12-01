@@ -19,7 +19,7 @@ class Nodo:
     def str_nombre(self):
         return f"{self.datos[Cad.nombre]}"
 
-    def reproduccion(self):
+    def str_reproduccion(self):
         return (f"Reproduciendo: ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
                 f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
 

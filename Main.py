@@ -4,6 +4,7 @@ from Estructuras_Datos.Lista_Double_Circular import ListaDobleCircular
 from Estructuras_Datos.Settings import Cad
 from Estructuras_Datos.Queue import Queue
 from Estructuras_Datos.Lista_Double_Enlazada import ListaDoble
+from Estructuras_Datos.Pila import Pila
 import os
 
 
@@ -58,6 +59,9 @@ class Menu:
 
         # lista de favoritos
         self.listaFavoritos = ListaDoble()
+
+        # historial
+        self.historial = Pila()
 
     def inicio(self):
 
@@ -372,7 +376,7 @@ class Menu:
 
             print("Varias canciones comparten ese dato")
             print("Elige una canción")
-            cancion = canciones[self.verificar(1, len(canciones), "> ")]
+            cancion = canciones[self.verificar(1, len(canciones), "> ") - 1]
 
         else:
             print("No se encontró la canción")
@@ -568,6 +572,7 @@ class Menu:
                     self.indiceActual = 0
                     self.reproduciendo = self.listaCancionReproducir[0]
                     cancion = self.reproduciendo
+                    self.historial_update(cancion)
 
             case 2:
 
@@ -593,6 +598,7 @@ class Menu:
 
                 cancion = self.listaCancionReproducir[self.indiceActual]
                 self.reproduciendo = cancion
+                self.historial_update(cancion)
 
 
             case 3:
@@ -619,6 +625,7 @@ class Menu:
 
                 cancion = self.listaCancionReproducir[self.indiceActual]
                 self.reproduciendo = cancion
+                self.historial_update(cancion)
 
             case 4:
 
@@ -834,11 +841,21 @@ class Menu:
         self.get_input(Cad.inicio)
         pass
 
+    # ========================== Historial ===============================
+
     def historial(self):
         print("=== Historial ===")
+        self.historial.print()
         print()
         self.get_input(Cad.inicio)
         pass
+
+    def historial_update(self, cancion):
+        self.historial.push(cancion.datos.values())
+        print("Se actualizo el historial.")
+        print()
+
+    # ====================================================================
 
     def ordenar(self):
         print("=== Ordenar ===")

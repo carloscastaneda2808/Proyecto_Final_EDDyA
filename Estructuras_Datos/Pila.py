@@ -1,78 +1,75 @@
-class Nodo:
-    def __init__(self, dato):
-        self.dato = dato
-        self.next = None
+from Estructuras_Datos.Settings import Cad
 
-class ListaEnlazada:
-    def __init__(self):
-        self.head = None
-        self.tail = None
-        self.n = 0
+class Nodo:
+    def __init__(self, id, nombre, artista, album, genero, duracion):
+        self.datos = {
+            Cad.id: int(id),
+            Cad.nombre: nombre,
+            Cad.artista: artista,
+            Cad.album: album,
+            Cad.genero: genero,
+            Cad.duracion: int(duracion)
+        }
+        self.siguiente = None
+
+    def str_nombre(self):
+        return f"{self.datos[Cad.nombre]}"
+
+    def __str__(self):
+        return (f"ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
+                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+
+"""
+Logica
+parametro tuple -> Función -> return diccionario
+parametro varios -> Nodo -> Diccionario
+"""
 
 class Pila:
-    def __init__(self, *valor):
-        self.nodo = Nodo(valor)
-        self.lista = ListaEnlazada()
+    def __init__(self):
+        self.top = None
+        self.height = 0
 
-    def empty(self):
-        return Pila()
+    def print(self):
+        actual = self.top
+        while actual is not None:
+            print(f"{actual}\n")
+            actual = actual.siguiente
 
-    def push(self, x):
-        self.nodo.next = Nodo(x)
-        self.lista.n += 1
+    def push(self, datos):
+        nodo = Nodo(*datos)
+
+        if self.height == 0:
+            self.top = nodo
+        else:
+            nodo.siguiente = self.top
+            self.top = nodo
+
+        self.height += 1
 
     def pop(self):
-        aux1 = self.nodo
-        
-        while True:
-            if not aux1.next:
-                break
-            else:
-                aux1 = aux1.next
+        if self.height == 0:
+            return None
 
+        actual = self.top
+        self.top = self.top.siguiente
+        actual.siguiente = None
+        self.height -= 1
 
+        return actual.datos
 
-        self.lista.n -= 1
-        return aux1
+    def top_value(self):
+        if self.height == 0:
+            return None
 
-    def pop1(self):
-        if not self.nodo.next:
-            self.nodo = None
-            return self.nodo.dato
-
-        aux = self.nodo
-
-        while True:
-            if aux.next:
-                if not aux.next.next:
-                    break
-
-            aux = aux.next
-
-        aux.next = None
-        return aux.next.dato
-                
-
-    def top(self):
-        aux = self.nodo
-        while True:
-            if not aux.next:
-                break
-            else:
-                aux = aux.next
-        return self.aux.dato
+        return self.top.datos
 
     def is_empty(self):
-        if self.lista.n == 0:
-            return True
-    
-    def size(self, index = 0):
+        return self.height == 0
 
-        try:
-            self.valor[index]
-            return self.size(index + 1)
-        
-        except IndexError:
-            return index
+    def size(self):
+        return self.height
 
-
+    def empty(self):
+        self.top = None
+        self.height = 0

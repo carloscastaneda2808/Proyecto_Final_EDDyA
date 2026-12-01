@@ -23,3 +23,7 @@ arbol binario, se puede buscar con nombre, album, cantante, duración, etc. En c
 
 2.7 Ordenamiento de canciones
 arbol binario
+
+Comandos:
+    iniciar venv.:
+        .venv\Scripts\Activate.ps1
