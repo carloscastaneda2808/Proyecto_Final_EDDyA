@@ -23,13 +23,14 @@ class SQL:
 
         return resultados
 
-    def insertar(self, id, nombre, artista, album, genero, duracion):
+    def insertar(self, cancion):
 
         cursor = self.conexion.cursor()
 
+
         sql = "INSERT INTO canciones (id, nombre, artista, album, genero, duracion) VALUES (%s, %s, %s, %s, %s, %s)"
 
-        cursor.execute(sql, (id, nombre, artista, album, genero, duracion))
+        cursor.execute(sql, (id, cancion.nombre, cancion.artista, cancion.album, cancion.genero, cancion.duracion))
 
         self.conexion.commit()
 

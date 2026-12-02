@@ -1,74 +1,96 @@
-from Estructuras_Datos.Settings import Cad
-
 class Nodo:
-    def __init__(self, id, nombre, artista, album, genero, duracion):
-        self.datos = {
-            Cad.id: int(id),
-            Cad.nombre: nombre,
-            Cad.artista: artista,
-            Cad.album: album,
-            Cad.genero: genero,
-            Cad.duracion: int(duracion)
-        }
+    def __init__(self, valor):
+        self.valor = valor
         self.anterior = None
         self.siguiente = None
 
-    def comparar(self, nodo):
-        return self.datos == nodo.datos
-
-    def str_nombre(self):
-        return f"{self.datos[Cad.nombre]}"
-
-    def reproduccion(self):
-        return (f"Reproduciendo: ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
-
     def __str__(self):
-        return (f"ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+        return str(self.valor)
 
-class ListaEnlazada:
+class Cola:
     def __init__(self):
         self.head = None
         self.tail = None
-        self.n = 0
+        self.cantidad = 0
 
-class Cola:
-    def __init__(self, *valor):
-        if not valor:
-            self.valor = []
+    # Modificar
+    def enqueue(self, valor):
+        nodo = Nodo(valor)
+        if self.head is None:
+            self.head = self.tail = nodo
         else:
-            self.valor = list(valor)
-
-    def empty(self):
-        return Cola()
-
-    def enqueue(self, x):
-        self.valor += [x]
+            nodo.anterior = self.tail
+            self.tail.siguiente = nodo
+            self.tail = nodo
+        self.cantidad += 1
 
     def dequeue(self):
-        x = self.front()
-        self.valor -= x
-        return x
+        if self.is_empty():
+            return None
+
+        if self.head == self.tail:
+            nodo = self.head
+            self.head = self.tail = None
+            self.cantidad = 0
+            return nodo.valor
+
+        nodo = self.head
+        self.head = self.head.siguiente
+        self.head.anterior = None
+        self.cantidad -= 1
+        return nodo.valor
+
+    def clear(self):
+        self.head = None
+        self.tail = None
+        self.cantidad = 0
+
+    # Consulta
+    def buscar(self, valor):
+        actual = self.head
+        while actual is not None:
+            if actual.valor == valor:
+                return actual.valor
+            else:
+                actual = actual.siguiente
+        return None
+
+    def buscar_nodo(self, valor):
+        actual = self.head
+        while actual is not None:
+            if actual.valor == valor:
+                return actual
+            else:
+                actual = actual.siguiente
+        return None
 
     def front(self):
-        return self.valor[0]
+        return self.head
+
+    def rear(self):
+        return self.tail
 
     def is_empty(self):
-        if self.valor:
-            return True
-        else:
-            return False
+        return self.cantidad == 0
 
-    def size(self, index = 0):
-        try:
-            valor = self.valor[index]
-            return self.size(index + 1)
+    def size(self):
+        return self.cantidad
 
-        except IndexError:
-            return index
+    # Mostrar
+    def mostrar_adelante(self):
+        actual = self.head
+        while actual is not None:
+            print(actual.valor, end =' -> ')
+            actual = actual.siguiente
+        print('None')
 
-    def second(self):
-        if self.size() > 1:
-            return self.valor[1]
-        return None
+    def mostrar_atras(self):
+        actual = self.tail
+        while actual is not None:
+            print(actual.valor, end =' -> ')
+            actual = actual.anterior
+        print('None')
+
+    # Extra
+    def __str__(self):
+        return self.head

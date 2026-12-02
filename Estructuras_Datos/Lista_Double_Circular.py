@@ -1,137 +1,106 @@
-from Estructuras_Datos.Settings import Cad
-
 class Nodo:
-    def __init__(self, id, nombre, artista, album, genero, duracion):
-        self.datos = {
-            Cad.id: int(id),
-            Cad.nombre: nombre,
-            Cad.artista: artista,
-            Cad.album: album,
-            Cad.genero: genero,
-            Cad.duracion: int(duracion)
-        }
-        self.anterior = None
+    def __init__(self, valor):
+        self.valor = valor
         self.siguiente = None
-
-    def comparar(self, nodo):
-        return self.datos == nodo.datos
-
-    def str_nombre(self):
-        return f"{self.datos[Cad.nombre]}"
-
-    def str_reproduccion(self):
-        return (f"Reproduciendo: ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+        self.anterior = None
 
     def __str__(self):
-        return (f"ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+        return str(self.valor)
 
 class ListaDobleCircular:
-    def __init__ (self):
+    def __init__(self):
         self.head = None
         self.tail = None
+        self.cantidad = 0
 
-    def agregar_inicio(self, datos):
-        self.agregar_inicio_funcion(Nodo(*datos))
+    # Modificar
+    def agregar_inicio(self, valor):
+        nodo = Nodo(valor)
 
-    def agregar_inicio_funcion(self, nodo):
-        nuevo = nodo
         if self.head is None:
-            self.head = self.tail = nuevo
-            nuevo.siguiente = nuevo
-            nuevo.anterior = nuevo
+            self.head = self.tail = nodo
+            nodo.siguiente = nodo
+            nodo.anterior = nodo
         else:
-            nuevo.siguiente = self.head
-            nuevo.anterior = self.tail
+            nodo.siguiente = self.head
+            nodo.anterior = self.tail
 
-            self.head.anterior = nuevo
-            self.tail.siguiente = nuevo
+            self.head.anterior = nodo
+            self.tail.siguiente = nodo
 
-            self.head = nuevo
+            self.head = nodo
 
-    def agregar_final(self, datos):
-        self.agregar_final_funcion(Nodo(*datos))
-    
-    def agregar_final_funcion(self, nodo):
-        nuevo = nodo
+        self.cantidad += 1
+
+    def agregar_final(self, valor):
+        nodo = Nodo(valor)
+
         if self.head is None:
-            self.head = self.tail = nuevo
-            nuevo.siguiente = nuevo
-            nuevo.anterior = nuevo
+            self.head = self.tail = nodo
+            nodo.siguiente = nodo
+            nodo.anterior = nodo
         else:
-            nuevo.siguiente = self.head
-            nuevo.anterior = self.tail
+            nodo.anterior = self.tail
+            nodo.siguiente = self.head
 
-            self.head.anterior = nuevo
-            self.tail.siguiente = nuevo
+            self.tail.siguiente = nodo
+            self.head.anterior = nodo
 
-            self.tail = nuevo
+            self.tail = nodo
 
-    def mostrar_adelante(self):
-        if self.head is not None:
-            actual = self.head
-            while True:
-                print(actual.str_nombre(), end =' <-> ')
-                actual = actual.siguiente
-                if actual == self.head:
-                    break
-            print(self.head.str_nombre())
-        else:
-            print('None')
+        self.cantidad += 1
 
-    def mostrar_atras(self):
-        if self.tail is not None:
-            actual = self.tail
-            while True:
-                print(actual.str_nombre(), end =' <-> ')
-                actual = actual.anterior
-                if actual == self.tail:
-                    break
-            print(self.tail.str_nombre())
-        else:
-            print('None')
+    def eliminar(self, valor):
+        nodo = self.buscar_nodo(valor)
 
-    def eliminar(self, datos):
-        nodo = Nodo(*datos)
-        actual = self.head
+        if nodo is None:
+            return None
 
-        while True:
-            if actual.comparar(nodo):
-                self.eliminar_funcion(actual)
-                return True
-
-            actual = actual.siguiente
-
-            if actual == self.head:
-                break
-
-        return False
-
-    def eliminar_funcion(self, nodo):
         if self.head == self.tail:
             self.head = self.tail = None
-            
         else:
-            if not nodo.comparar(self.head):
-                nodo.anterior.siguiente = nodo.siguiente
-                
-            else:
+            nodo.anterior.siguiente = nodo.siguiente
+            nodo.siguiente.anterior = nodo.anterior
+
+            if nodo == self.head:
                 self.head = nodo.siguiente
-                self.head.anterior = self.tail
 
-            if not nodo.comparar(self.tail):
-                nodo.siguiente.anterior = nodo.anterior
-            else:
+            if nodo == self.tail:
                 self.tail = nodo.anterior
-                self.tail.siguiente = self.head
 
-    def buscarCancion(self, datos):
+        nodo.anterior = None
+        nodo.siguiente = None
 
-        if self.head is not None:
-            actual = self.head
+        self.cantidad -= 1
+        return nodo.valor
+
+    def clear(self):
+        self.head = None
+        self.tail = None
+        self.cantidad = 0
+
+    # Consulta
+    def buscar(self, valor):
+        actual = self.head
+
+        if actual is not None:
             while True:
-                if actual.comparar(Nodo(*datos)):
+                if actual.valor == valor:
+                    return actual.valor
+
+                actual = actual.siguiente
+
+                if actual == self.head:
+                    break
+
+        return None
+
+    def buscar_nodo(self, valor):
+        actual = self.head
+
+        if actual is not None:
+            while True:
+                if actual.valor == valor:
                     return actual
 
                 actual = actual.siguiente
@@ -141,16 +110,60 @@ class ListaDobleCircular:
 
         return None
 
-    def pertenece(self, nodo):
-        pert = False
+    def get(self, indice):
+        if indice < 0 or indice >= self.cantidad:
+            return None
 
-        if self.head is not None:
-            actual = self.head
+        actual = self.head
+
+        for i in range(indice):
+            actual = actual.siguiente
+
+        return actual.valor
+
+    def first(self):
+        return self.head
+
+    def last(self):
+        return self.tail
+
+    def is_empty(self):
+        return self.cantidad == 0
+
+    def size(self):
+        return self.cantidad
+
+    # Mostrar
+    def mostrar_adelante(self):
+        actual = self.head
+
+        if actual is not None:
             while True:
-                if actual.comparar(nodo):
-                    pert = True
-                    break
+                print(actual.valor, end=' <-> ')
                 actual = actual.siguiente
+
                 if actual == self.head:
                     break
-        return pert
+
+            print(self.head.valor)
+        else:
+            print('None')
+
+    def mostrar_atras(self):
+        actual = self.tail
+
+        if actual is not None:
+            while True:
+                print(actual.valor, end=' <-> ')
+                actual = actual.anterior
+
+                if actual == self.tail:
+                    break
+
+            print(self.tail.valor)
+        else:
+            print('None')
+
+    # Extra
+    def __str__(self):
+        return self.head

@@ -27,3 +27,54 @@ arbol binario
 Comandos:
     iniciar venv.:
         .venv\Scripts\Activate.ps1
+
+Estructura del código:
+
+Funciones:
+    tuple -> Canción -> Función -> Canción
+
+Cancion -> Clase (Se convertira en el nodo deseado para poder ser manipulada por la estructura de datos indicada)
+Biblioteca -> Base de Datos
+Buscar -> Arbol Binario
+Orden -> Nose
+Lista de Reproduccion -> Lista Enlazada Doble
+Cola -> Cola
+Favoritos -> ConjuntoDinaminco, cuando se reproduce se convierte en una Lista Enlazada Doble
+Historial -> Pila
+
+- Menu
+    - Inicio
+        - Biblioteca
+        - Buscar
+        - Modificar Lista de Reproducción
+            - Nueva
+                - Nombre
+            - Existente
+                - Buscar
+                    - Agregar
+                    - Eliminar
+                    - Mostrar
+                    - Orden
+                    - Repetir
+        - Elegir Lista de Reproducción
+            - Buscar
+        - Reproducir
+            - Elegir (Si ya hay lista de reproduccion elegida no se pregunta)
+                - Buscar
+            
+            - Actual
+            - Siguiente
+            - Anterior
+            - Seleccionar
+            - Consultar
+            - Aleatorio
+        - Cola
+            - Agregar atrás
+            - Agregar adelante
+        - Favoritos
+            - Agregar
+            - Eliminar
+            - Mostrar
+        - Historial
+            - Mostrar
+        - Orden

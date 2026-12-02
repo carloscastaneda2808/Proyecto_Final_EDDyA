@@ -1,32 +1,11 @@
-from Estructuras_Datos.Settings import Cad
-
 class Nodo:
-    def __init__(self, id, nombre, artista, album, genero, duracion):
-        self.datos = {
-            Cad.id: int(id),
-            Cad.nombre: nombre,
-            Cad.artista: artista,
-            Cad.album: album,
-            Cad.genero: genero,
-            Cad.duracion: int(duracion)
-        }
-        self.anterior = None
+    def __init__(self, valor):
+        self.valor = valor
         self.siguiente = None
-
-    def comparar(self, nodo):
-        return self.datos == nodo.datos
-
-    def str_nombre(self):
-        return f"{self.datos[Cad.nombre]}"
-
-    def reproduccion(self):
-        return (f"Reproduciendo: ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+        self.anterior = None
 
     def __str__(self):
-        return (f"ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
-
+        return str(self.valor)
 
 class ListaDoble:
     def __init__ (self):
@@ -34,137 +13,95 @@ class ListaDoble:
         self.tail = None
         self.cantidad = 0
 
-
-    def insertar_inicio(self, nodo):
-        nuevo = Nodo(*nodo)
+    # Modificar
+    def agregar_inicio(self, valor):
+        nodo = Nodo(valor)
         if self.head is None:
-            self.head = self.tail = nuevo
-            self.cantidad += 1
+            self.head = self.tail = nodo
         else:
-            nuevo.siguiente = self.head
-            self.head.anterior = nuevo
-            self.head = nuevo
-            self.cantidad += 1
+            nodo.siguiente = self.head
+            self.head.anterior = nodo
+            self.head = nodo
+        self.cantidad += 1
 
-    def insertar_final(self, nodo):
-        nuevo = Nodo(*nodo)
+    def agregar_final(self, valor):
+        nodo = Nodo(valor)
         if self.head is None:
-            self.head = self.tail = nuevo
-            self.cantidad += 1
+            self.head = self.tail = nodo
         else:
-            nuevo.anterior = self.tail
-            self.tail.siguiente = nuevo
-            self.tail = nuevo
-            self.cantidad += 1
+            nodo.anterior = self.tail
+            self.tail.siguiente = nodo
+            self.tail = nodo
+        self.cantidad += 1
 
+    def eliminar(self, valor):
+        nodo = self.buscar_nodo(valor)
+        if nodo is not None:
+            if nodo.anterior is not None:
+                nodo.anterior.siguiente = nodo.siguiente
+            else:
+                self.head = nodo.siguiente
 
-    def eliminar(self, nodo):
-        if nodo.anterior is not None:
-            nodo.anterior.siguiente = nodo.siguiente
-        else:
-            self.head = nodo.siguiente
+            if nodo.siguiente is not None:
+                nodo.siguiente.anterior = nodo.anterior
+            else:
+                self.tail = nodo.anterior
 
-        if nodo.siguiente is not None:
-            nodo.siguiente.anterior = nodo.anterior
-        else:
-            self.tail = nodo.anterior
+            self.cantidad -= 1
+            return nodo.valor
+        return None
 
-    def eleminar_inicio(self):
+    def clear(self):
+        self.head = None
+        self.tail = None
+        self.cantidad = 0
 
-        if self.head is None:
-            print("No hay canciones guardadas en la Lista de favoritos")
-            return
+    # Consulta
+    def buscar(self, valor):
+        actual = self.head
+        while actual is not None:
+            if actual.valor == valor:
+                return actual.valor
+            else:
+                actual = actual.siguiente
+        return None
 
-        if self.head == self.tail:
-            self.head = None
-            self.tail = None
-            print("Eliminado")
-            self.cantidad += 1
-            return
+    def buscar_nodo(self, valor):
+        actual = self.head
+        while actual is not None:
+            if actual.valor == valor:
+                return actual
+            else:
+                actual = actual.siguiente
+        return None
 
-        anterior = self.head
-        self.head = self.head.siguiente
-        self.head.anterior = None
-        anterior.siguiente = None
-        self.cantidad -= 1
-
-        print("Eliminado")
-
-    def eleminar_final(self):
-
-        if self.tail is None:
-            print("No hay canciones guardadas en la Lista de favoritos")
-            return
-
-        if self.head == self.tail:
-            self.head = None
-            self.tail = None
-            print("Eliminado")
-            self.cantidad += 1
-            return
-
-        anterior = self.tail
-        self.tail = self.tail.anterior
-        self.tail.siguiente = None
-        anterior.anterior = None
-        self.cantidad -= 1
-
-        print("Eliminado")
-
-    def buscar_existe(self, id):
-        if self.head == None:
-            print("No hay canciones guardadas en la Lista de favoritos")
-            return
-
-        cancion = self.head
-
-        while True:
-
-            if cancion == None:
-                return False
-
-            elif  cancion.datos[Cad.id] == id:
-                print("Esta canción ya esta guardada en la Lista de favoritos")
-                return True
-
-            cancion = cancion.siguiente
-
-
-    def obtener_inicio(self):
-
-        if self.head == None:
-            print("No hay canciones guardadas en la cola de canciones")
-            return
-
+    def first(self):
         return self.head
 
-    def obtener_final(self):
-
-        if self.tail == None:
-            print("No hay canciones guardadas en la cola de canciones")
-            return
-
+    def last(self):
         return self.tail
 
-    def esta_vacia(self):
-        if self.head == None:
-            return True
-        else:
-            return False
+    def is_empty(self):
+        return self.cantidad == 0
 
-    def longitud(self):
+    def size(self):
         return self.cantidad
 
+    # Mostrar
     def mostrar_adelante(self):
         actual = self.head
         while actual is not None:
-            print(actual.dato, end =' <-> ')
+            print(actual.valor, end =' <-> ')
             actual = actual.siguiente
         print('None')
 
     def mostrar_atras(self):
         actual = self.tail
         while actual is not None:
-            print(actual.dato, end =' <-> ')
+            print(actual.valor, end =' <-> ')
             actual = actual.anterior
         print('None')
+
+    # Extra
+    def __str__(self):
+        return self.head
