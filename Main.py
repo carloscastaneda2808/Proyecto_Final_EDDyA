@@ -43,7 +43,6 @@ class Menu:
             Cad.agregar_siguiente_cola: self.agregar_siguiente_cola,
 
             # lista de favoritos
-            Cad.lista_favoritos: self.lista_favoritos,
             Cad.agregar_favoritos: self.agregar_favoritos
         }
         # La lista donde se guardan las canciones que se quieren reproducir
@@ -72,9 +71,7 @@ class Menu:
         print("2) Buscar canción")
         print("3) Lista de reproducción")
         print("4) Mostrar lista de reproducción")
-
         print("5) Cola de reproducción")
-
         print("6) Agregar a siguiente (inmediato)")
         print("7) Favoritos")
         print("8) Historial")
@@ -795,9 +792,7 @@ class Menu:
 
     # ===================== Lista de favoritos ===========================
 
-    # ===================== Lista de favoritos ===========================
-
-    def lista_favoritos(self):
+    def favoritos(self):
         print("=== Lista de favoritos ===")
         print()
 
@@ -850,7 +845,7 @@ class Menu:
 
             case 0:
                 print()
-                self.get_input(Cad.lista_de_reproduccion)
+                self.get_input(Cad.favoritos)
                 return
             case 1: orden, mensaje = Cad.id, "el ID"
             case 2: orden, mensaje = Cad.nombre, "el nombre"
@@ -986,7 +981,7 @@ class Main:
                         Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
                         Cad.crear_agregar, Cad.crear_reproducir, Cad.crear_eliminar,
                         Cad.cambiar_orden, Cad.repetir_lista, Cad.agregar_a_la_cola
-                        ,Cad.agregar_siguiente_cola, Cad.lista_favoritos, Cad.agregar_favoritos]
+                        ,Cad.agregar_siguiente_cola, Cad.agregar_favoritos]
 
         self.sql = SQL()
         self.menu = Menu(self.get_input, self.verificar, self.import_sql())

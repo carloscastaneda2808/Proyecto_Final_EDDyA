@@ -10,7 +10,6 @@ class Cad:
     reproducir = "reproducir"
     cola = "cola"
     siguiente = "siguiente"
-    favoritos = "favoritos"
     historial = "historial"
     ordenar = "ordenar"
     aleatorio = "aleatorio"
@@ -35,5 +34,5 @@ class Cad:
     agregar_siguiente_cola = "agregar_siguiente_cola"
 
     # lista de favoritos
-    lista_favoritos = "lista_favoritos"
+    favoritos = "favoritos"
     agregar_favoritos = "agregar_favoritos"
