@@ -182,19 +182,6 @@ class Menu:
         print()
         pass
 
-    def mostrar_lista_de_reproduccion(self):
-        if self.lista_reproduccion.head != None:
-            print("=== Canciones de la lista de reproducción ===")
-            print()
-            self.lista_reproduccion.mostrar_cancion()
-
-        else:
-            print("No hay canción guardada en la lista de reproducción")
-
-        print()
-        self.get_input(Cad.lista_de_reproduccion)
-        return
-
     def crear_agregar(self):
         print("=== Agregar una Canción ===")
         print("0) Atrás")
@@ -325,6 +312,19 @@ class Menu:
 
         print()
         self.get_input(Cad.lista_de_reproduccion)
+
+    def mostrar_lista_de_reproduccion(self):
+        if self.lista_reproduccion.head != None:
+            print("=== Canciones de la lista de reproducción ===")
+            print()
+            self.lista_reproduccion.mostrar_cancion()
+
+        else:
+            print("No hay canción guardada en la lista de reproducción")
+
+        print()
+        self.get_input(Cad.lista_de_reproduccion)
+        return
 
     def crear_reproducir(self):
         print("=== Reproducir cancion ===")
@@ -478,14 +478,34 @@ class Menu:
                                 canciones[j] = canciones[j + 1]
                                 canciones[j + 1] = aux
 
+            os.system('cls')
 
             print("La canción ya esta ordenada")
             for cancion in canciones:
                 print(cancion.datos)
 
-        self.listaCancionReproducir = canciones
+        # Crear una nueva lista para guardar las canciones ordenadas
+        # Porque la lista anterior todavía contiene las canciones originales
+        lista_ordenada = ListaDobleCircular()
+
+        for cancion in canciones:
+
+            datos = (
+                cancion.datos[Cad.id],
+                cancion.datos[Cad.nombre],
+                cancion.datos[Cad.artista],
+                cancion.datos[Cad.album],
+                cancion.datos[Cad.genero],
+                cancion.datos[Cad.duracion]
+            )
+
+            lista_ordenada.agregar_final(datos)
+
+        self.lista_reproduccion = lista_ordenada
         self.indiceActual = 0
-        self.reproduciendo = canciones[0]
+
+        if self.reproduciendo != None:
+            self.reproduciendo = canciones[self.indiceActual]
 
         print()
         self.get_input(Cad.lista_de_reproduccion)
@@ -526,7 +546,7 @@ class Menu:
         print("1) Reproducir la canción actual")
         print("2) Pasar a la siguiente canción")
         print("3) Regresar a la canción anterior")
-        print("4) Consultar cuál es la canción que se encuentra actualmente en reproducción.")
+        print("4) Consultar cuál es la canción que se encuentra actualmente en reproducción")
 
         if orden == None:
             cancion = None
@@ -561,7 +581,7 @@ class Menu:
                     self.get_input(Cad.reproducir)
                     return
 
-                if not self.listaCancionReproducir:
+                if self.listaCancionReproducir.is_empty() == True:
                     actual = self.lista_reproduccion.head
 
                     while True:
@@ -572,13 +592,13 @@ class Menu:
                             break
 
                     self.indiceActual = 0
-                    self.reproduciendo = self.listaCancionReproducir.front()
+                    self.reproduciendo = self.listaCancionReproducir.obtener(self.indiceActual)
                     cancion = self.reproduciendo
                     self.historial_update(cancion)
 
             case 2:
 
-                if self.listaCancionReproducir == []:
+                if self.listaCancionReproducir.is_empty() == True:
                     print()
                     print("No hay canción o lista de canciónes que esta reproduciendo")
                     self.get_input(Cad.reproducir)
@@ -640,7 +660,8 @@ class Menu:
                 print(self.reproduciendo)
                 print()
 
-        return self.reproducir(cancion)
+        self.get_input(Cad.reproducir)
+        return
 
     # ==================  Cola de reproducción  =========================
 

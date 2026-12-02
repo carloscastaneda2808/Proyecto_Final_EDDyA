@@ -57,7 +57,20 @@ class Deque:
         return aux
 
     def enqueue_front(self, nodo):
-        nuevo = Nodo(*nodo)
+
+        # Verificar si el nodo contiene datos de una canción
+        if hasattr(nodo, "datos"):
+            nuevo = Nodo(
+                nodo.datos[Cad.id],
+                nodo.datos[Cad.nombre],
+                nodo.datos[Cad.artista],
+                nodo.datos[Cad.album],
+                nodo.datos[Cad.genero],
+                nodo.datos[Cad.duracion]
+            )
+        else:
+            nuevo = Nodo(*nodo)
+
         if self.head is None:
             self.head = self.tail = nuevo
             self.cantidad += 1
@@ -68,7 +81,19 @@ class Deque:
             self.cantidad += 1
 
     def enqueue(self, nodo):
-        nuevo = Nodo(*nodo)
+
+        if hasattr(nodo, "datos"):
+            nuevo = Nodo(
+                nodo.datos[Cad.id],
+                nodo.datos[Cad.nombre],
+                nodo.datos[Cad.artista],
+                nodo.datos[Cad.album],
+                nodo.datos[Cad.genero],
+                nodo.datos[Cad.duracion]
+            )
+        else:
+            nuevo = Nodo(*nodo)
+
         if self.head is None:
             self.head = self.tail = nuevo
             self.cantidad += 1
