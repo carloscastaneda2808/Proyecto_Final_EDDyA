@@ -25,7 +25,6 @@ class Menu:
             Cad.mostrar: self.mostrar,
             Cad.reproducir: self.reproducir,
             Cad.cola: self.cola,
-            Cad.siguiente: self.siguiente,
             Cad.favoritos: self.favoritos,
             Cad.historial: self.historial,
             Cad.ordenar: self.ordenar,
@@ -72,11 +71,10 @@ class Menu:
         print("3) Lista de reproducción")
         print("4) Mostrar lista de reproducción")
         print("5) Cola de reproducción")
-        print("6) Agregar a siguiente (inmediato)")
-        print("7) Favoritos")
-        print("8) Historial")
-        print("9) Ordenar canciones")
-        print("10) Reproducción aleatoria")
+        print("6) Favoritos")
+        print("7) Historial")
+        print("8) Ordenar canciones")
+        print("9) Reproducción aleatoria")
 
         opcion = self.verificar(0, 10)
 
@@ -89,11 +87,10 @@ class Menu:
             case 3: self.get_input(Cad.lista_de_reproduccion)
             case 4: self.get_input(Cad.mostrar)
             case 5: self.get_input(Cad.cola)
-            case 6: self.get_input(Cad.siguiente)
-            case 7: self.get_input(Cad.favoritos)
-            case 8: self.get_input(Cad.historial)
-            case 9: self.get_input(Cad.ordenar)
-            case 10: self.get_input(Cad.aleatorio)
+            case 6: self.get_input(Cad.favoritos)
+            case 7: self.get_input(Cad.historial)
+            case 8: self.get_input(Cad.ordenar)
+            case 9: self.get_input(Cad.aleatorio)
 
         print()
 
@@ -886,14 +883,6 @@ class Menu:
         print()
         self.get_input(Cad.cola)
 
-    # ====================================================================
-
-    def siguiente(self):
-        print("=== Siguiente ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
     # ========================== Historial ===============================
 
     def historial(self):
@@ -971,7 +960,7 @@ class Main:
         self.state = Cad.inicio
         self.running = True
         self.windows = [Cad.inicio, Cad.biblioteca, Cad.buscar, Cad.lista_de_reproduccion,
-                        Cad.mostrar, Cad.reproducir, Cad.cola, Cad.siguiente,
+                        Cad.mostrar, Cad.reproducir, Cad.cola,
                         Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
                         Cad.crear_agregar, Cad.crear_reproducir, Cad.crear_eliminar,
                         Cad.cambiar_orden, Cad.repetir_lista, Cad.agregar_a_la_cola

@@ -9,7 +9,6 @@ class Cad:
     mostrar = "mostrar"
     reproducir = "reproducir"
     cola = "cola"
-    siguiente = "siguiente"
     historial = "historial"
     ordenar = "ordenar"
     aleatorio = "aleatorio"
