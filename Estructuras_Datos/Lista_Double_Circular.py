@@ -1,31 +1,16 @@
 from Estructuras_Datos.Settings import Cad
 
 class Nodo:
-    def __init__(self, id, nombre, artista, album, genero, duracion):
-        self.datos = {
-            Cad.id: int(id),
-            Cad.nombre: nombre,
-            Cad.artista: artista,
-            Cad.album: album,
-            Cad.genero: genero,
-            Cad.duracion: int(duracion)
-        }
-        self.anterior = None
+    def __init__(self, cancion):
+        self.cancion = cancion
         self.siguiente = None
+        self.anterior = None
 
-    def comparar(self, nodo):
-        return self.datos == nodo.datos
-
-    def str_nombre(self):
-        return f"{self.datos[Cad.nombre]}"
-
-    def str_reproduccion(self):
-        return (f"Reproduciendo: ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+    def comparar(self, otroCancion):
+        return self.cancion.id == otroCancion.cancion.id
 
     def __str__(self):
-        return (f"ID: {self.datos[Cad.id]}\nNombre: {self.datos[Cad.nombre]}\nArtista: {self.datos[Cad.artista]}"
-                f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
+        return str(self.cancion)
 
 class ListaDobleCircular:
     def __init__ (self):
@@ -33,7 +18,7 @@ class ListaDobleCircular:
         self.tail = None
 
     def agregar_inicio(self, datos):
-        self.agregar_inicio_funcion(Nodo(*datos))
+        self.agregar_inicio_funcion(Nodo(datos))
 
     def agregar_inicio_funcion(self, nodo):
         nuevo = nodo
@@ -51,7 +36,7 @@ class ListaDobleCircular:
             self.head = nuevo
 
     def agregar_final(self, datos):
-        self.agregar_final_funcion(Nodo(*datos))
+        self.agregar_final_funcion(Nodo(datos))
     
     def agregar_final_funcion(self, nodo):
         nuevo = nodo
@@ -72,11 +57,11 @@ class ListaDobleCircular:
         if self.head is not None:
             actual = self.head
             while True:
-                print(actual.str_nombre(), end =' <-> ')
+                print(actual.cancion.nombre, end=' <-> ')
                 actual = actual.siguiente
                 if actual == self.head:
                     break
-            print(self.head.str_nombre())
+            print(self.head.cancion.nombre)
         else:
             print('None')
 
@@ -84,16 +69,20 @@ class ListaDobleCircular:
         if self.tail is not None:
             actual = self.tail
             while True:
-                print(actual.str_nombre(), end =' <-> ')
+                print(actual.cancion.nombre, end=' <-> ')
                 actual = actual.anterior
                 if actual == self.tail:
                     break
-            print(self.tail.str_nombre())
+            print(self.tail.cancion.nombre)
         else:
             print('None')
 
     def eliminar(self, datos):
-        nodo = Nodo(*datos)
+
+        if self.head is None:
+            return False
+
+        nodo = Nodo(datos)
         actual = self.head
 
         while True:
@@ -131,7 +120,7 @@ class ListaDobleCircular:
         if self.head is not None:
             actual = self.head
             while True:
-                if actual.comparar(Nodo(*datos)):
+                if actual.comparar(Nodo(datos)):
                     return actual
 
                 actual = actual.siguiente
