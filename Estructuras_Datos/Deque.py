@@ -28,11 +28,33 @@ class Nodo:
                 f"\nAlbum: {self.datos[Cad.album]}\nGenero: {self.datos[Cad.genero]}\nDuración {self.datos[Cad.duracion]}")
 
 
-class Queue:
+class Deque:
     def __init__ (self):
         self.head = None
         self.tail = None
         self.cantidad = 0
+
+    def buscar(self, cancion):
+        aux = self.head
+
+        while aux != None:
+            if aux.comparar(cancion) == True:
+                return aux
+
+            aux = aux.siguiente
+
+        return None
+
+    def obtener(self, indice):
+        if indice < 0 or indice >= self.cantidad:
+            return None
+
+        aux = self.head
+
+        for i in range(indice):
+            aux = aux.siguiente
+
+        return aux
 
     def enqueue_front(self, nodo):
         nuevo = Nodo(*nodo)
@@ -81,7 +103,7 @@ class Queue:
             self.head = None
             self.tail = None
             print("Eliminado")
-            self.cantidad += 1
+            self.cantidad -= 1
             return
 
         anterior = self.head
@@ -102,7 +124,7 @@ class Queue:
             self.head = None
             self.tail = None
             print("Eliminado")
-            self.cantidad += 1
+            self.cantidad -= 1
             return
 
         anterior = self.tail

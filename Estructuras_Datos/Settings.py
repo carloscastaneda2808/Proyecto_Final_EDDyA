@@ -6,7 +6,6 @@ class Cad:
     biblioteca = "biblioteca"
     buscar = "buscar"
     lista_de_reproduccion = "lista_de_reproduccion"
-    mostrar = "mostrar"
     reproducir = "reproducir"
     cola = "cola"
     historial = "historial"
@@ -22,6 +21,7 @@ class Cad:
     duracion = "duracion"
 
     # ventanas de la Lista de reproducción
+    mostrar_lista_de_reproduccion = "mostrar_lista_de_reproduccion"
     crear_agregar = "crear_agregar"
     crear_eliminar = "crear_eliminar"
     crear_reproducir = "crear_reproducir"
@@ -31,6 +31,7 @@ class Cad:
     # ventanas de la cola de reproduccion
     agregar_a_la_cola = "agregar_a_la_cola"
     agregar_siguiente_cola = "agregar_siguiente_cola"
+    reproducir_cola = "reproducir_cola"
 
     # lista de favoritos
     favoritos = "favoritos"

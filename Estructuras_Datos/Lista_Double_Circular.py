@@ -92,6 +92,20 @@ class ListaDobleCircular:
         else:
             print('None')
 
+    def mostrar_cancion(self):
+        if self.head is not None:
+            actual = self.head
+            while True:
+
+                print(actual.str_reproduccion())
+                actual = actual.siguiente
+                if actual == self.head:
+                    break
+                print()
+            print()
+        else:
+            print('None')
+
     def eliminar(self, datos):
         nodo = Nodo(*datos)
         actual = self.head

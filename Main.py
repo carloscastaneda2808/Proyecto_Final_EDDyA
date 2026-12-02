@@ -2,7 +2,7 @@ from Canciones.Arbol_Binario import ArbolBinario
 from Canciones.SQL import SQL
 from Estructuras_Datos.Lista_Double_Circular import ListaDobleCircular
 from Estructuras_Datos.Settings import Cad
-from Estructuras_Datos.Queue import Queue
+from Estructuras_Datos.Deque import Deque
 from Estructuras_Datos.Lista_Double_Enlazada import ListaDoble
 from Estructuras_Datos.Pila import Pila
 import os
@@ -22,7 +22,6 @@ class Menu:
             Cad.biblioteca: self.biblioteca,
             Cad.buscar: self.buscar,
             Cad.lista_de_reproduccion: self.lista_de_reproduccion,
-            Cad.mostrar: self.mostrar,
             Cad.reproducir: self.reproducir,
             Cad.cola: self.cola,
             Cad.favoritos: self.favoritos,
@@ -30,7 +29,8 @@ class Menu:
             Cad.ordenar: self.ordenar,
             Cad.aleatorio: self.aleatorio,
 
-            # Ventanas de crear
+            # Ventanas de lista_de_reproduccion
+            Cad.mostrar_lista_de_reproduccion: self.mostrar_lista_de_reproduccion,
             Cad.crear_agregar: self.crear_agregar,
             Cad.crear_eliminar: self.crear_eliminar,
             Cad.crear_reproducir: self.crear_reproducir,
@@ -40,13 +40,14 @@ class Menu:
             # ventanas de cola
             Cad.agregar_a_la_cola: self.agregar_a_la_cola,
             Cad.agregar_siguiente_cola: self.agregar_siguiente_cola,
+            Cad.reproducir_cola: self.reproducir_cola,
 
             # lista de favoritos
             Cad.agregar_favoritos: self.agregar_favoritos
         }
         # La lista donde se guardan las canciones que se quieren reproducir
         self.lista_reproduccion = ListaDobleCircular()
-        self.listaCancionReproducir = []
+        self.listaCancionReproducir = Deque()
         self.reproduciendo = None
         self.indiceActual = 0
 
@@ -54,7 +55,7 @@ class Menu:
         self.estado_repetir_lista = False
 
         # cola de reproducción
-        self.colaReproduccion = Queue()
+        self.colaReproduccion = Deque()
 
         # lista de favoritos
         self.listaFavoritos = ListaDoble()
@@ -69,11 +70,10 @@ class Menu:
         print("1) Mostrar biblioteca")
         print("2) Buscar canción")
         print("3) Lista de reproducción")
-        print("4) Mostrar lista de reproducción")
         print("5) Cola de reproducción")
         print("6) Favoritos")
         print("7) Historial")
-        print("8) Ordenar canciones")
+        print("8) Búsqueda de canciones")
         print("9) Reproducción aleatoria")
 
         opcion = self.verificar(0, 10)
@@ -85,11 +85,10 @@ class Menu:
             case 1: self.get_input(Cad.biblioteca)
             case 2: self.get_input(Cad.buscar)
             case 3: self.get_input(Cad.lista_de_reproduccion)
-            case 4: self.get_input(Cad.mostrar)
             case 5: self.get_input(Cad.cola)
             case 6: self.get_input(Cad.favoritos)
             case 7: self.get_input(Cad.historial)
-            case 8: self.get_input(Cad.ordenar)
+            case 8: self.get_input(Cad.buscar)
             case 9: self.get_input(Cad.aleatorio)
 
         print()
@@ -156,12 +155,13 @@ class Menu:
         print("0) Atrás")
         print("1) Agregar una canción")
         print("2) Eliminar una canción")
-        print("3) Seleccionar una canción para reproducir")
-        print("4) Cambiar el orden de las canciones")
-        print("5) Repetir la lista")
-        print("6) Reproducir")
+        print("3) Mostrar todas las canciones")
+        print("4) Seleccionar una canción para reproducir")
+        print("5) Cambiar el orden de las canciones")
+        print("6) Repetir la lista")
+        print("7) Reproducir")
 
-        opcion = self.verificar(0, 6)
+        opcion = self.verificar(0, 7)
 
         os.system('cls')
         match opcion:
@@ -173,13 +173,27 @@ class Menu:
                 return
             case 1: self.get_input(Cad.crear_agregar)
             case 2: self.get_input(Cad.crear_eliminar)
-            case 3: self.get_input(Cad.crear_reproducir)
-            case 4: self.get_input(Cad.cambiar_orden)
-            case 5: self.get_input(Cad.repetir_lista)
-            case 6: self.get_input(Cad.reproducir)
+            case 3: self.get_input(Cad.mostrar_lista_de_reproduccion)
+            case 4: self.get_input(Cad.crear_reproducir)
+            case 5: self.get_input(Cad.cambiar_orden)
+            case 6: self.get_input(Cad.repetir_lista)
+            case 7: self.get_input(Cad.reproducir)
 
         print()
         pass
+
+    def mostrar_lista_de_reproduccion(self):
+        if self.lista_reproduccion.head != None:
+            print("=== Canciones de la lista de reproducción ===")
+            print()
+            self.lista_reproduccion.mostrar_cancion()
+
+        else:
+            print("No hay canción guardada en la lista de reproducción")
+
+        print()
+        self.get_input(Cad.lista_de_reproduccion)
+        return
 
     def crear_agregar(self):
         print("=== Agregar una Canción ===")
@@ -312,13 +326,6 @@ class Menu:
         print()
         self.get_input(Cad.lista_de_reproduccion)
 
-    def mostrar(self):
-        print("=== Mostrar ===")
-        self.lista_reproduccion.mostrar_adelante()
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
     def crear_reproducir(self):
         print("=== Reproducir cancion ===")
         self.lista_reproduccion.mostrar_adelante()
@@ -381,7 +388,7 @@ class Menu:
 
             if cancion:
                 print(cancion.str_reproduccion)
-                self.listaCancionReproducir.append(cancion)
+                self.listaCancionReproducir.enqueue(cancion)
             else:
                 print("Esa canción no esta en la lista de reproducción")
 
@@ -558,14 +565,14 @@ class Menu:
                     actual = self.lista_reproduccion.head
 
                     while True:
-                        self.listaCancionReproducir.append(actual)
+                        self.listaCancionReproducir.enqueue(actual)
                         actual = actual.siguiente
 
                         if actual == self.lista_reproduccion.head:
                             break
 
                     self.indiceActual = 0
-                    self.reproduciendo = self.listaCancionReproducir[0]
+                    self.reproduciendo = self.listaCancionReproducir.front()
                     cancion = self.reproduciendo
                     self.historial_update(cancion)
 
@@ -577,7 +584,7 @@ class Menu:
                     self.get_input(Cad.reproducir)
                     return
 
-                if self.indiceActual == len(self.listaCancionReproducir) - 1:
+                if self.indiceActual == self.listaCancionReproducir.size() - 1:
 
                     if self.estado_repetir_lista == True:
                         self.indiceActual = 0
@@ -591,14 +598,14 @@ class Menu:
                 else:
                     self.indiceActual += 1
 
-                cancion = self.listaCancionReproducir[self.indiceActual]
+                cancion = self.listaCancionReproducir.obtener(self.indiceActual)
                 self.reproduciendo = cancion
                 self.historial_update(cancion)
 
 
             case 3:
 
-                if self.listaCancionReproducir == []:
+                if self.listaCancionReproducir.is_empty() == True:
                     print()
                     print("No hay canción o lista de canciónes que esta reproduciendo")
                     self.get_input(Cad.reproducir)
@@ -607,7 +614,7 @@ class Menu:
                 if self.indiceActual == 0:
 
                     if self.estado_repetir_lista == True:
-                        self.indiceActual = len(self.listaCancionReproducir) - 1
+                        self.indiceActual = self.listaCancionReproducir.size() - 1
 
                     else:
                         print()
@@ -618,7 +625,7 @@ class Menu:
                 else:
                     self.indiceActual -= 1
 
-                cancion = self.listaCancionReproducir[self.indiceActual]
+                cancion = self.listaCancionReproducir.obtener(self.indiceActual)
                 self.reproduciendo = cancion
                 self.historial_update(cancion)
 
@@ -644,6 +651,7 @@ class Menu:
         print("0) Atrás")
         print("1) Agregar a la cola")
         print("2) Agregar a “siguiente”")
+        print("3) Reproducir")
         print()
         opcion = self.verificar(0, 2)
 
@@ -660,6 +668,10 @@ class Menu:
 
             case 2:
                 self.get_input(Cad.agregar_siguiente_cola)
+                return
+
+            case 3:
+                self.get_input(Cad.reproducir_cola)
                 return
 
         print()
@@ -787,6 +799,130 @@ class Menu:
         print()
         self.get_input(Cad.cola)
 
+    def reproducir_cola(self, orden = None):
+            print("=== Reproducir ===")
+            print()
+
+            print("0) Atrás")
+            print("1) Reproducir la canción actual")
+            print("2) Pasar a la siguiente canción")
+            print("3) Regresar a la canción anterior")
+            print("4) Consultar cuál es la canción que se encuentra actualmente en reproducción.")
+
+            if orden == None:
+                cancion = None
+            else:
+                cancion = orden
+
+            print()
+            if self.estado_repetir_lista == False:
+                print("Repetición de canciones desactivada")
+            else:
+                print("Repetición de canciones activada")
+
+            print()
+
+            opcion = self.verificar(0, 4)
+
+            os.system('cls')
+            match opcion:
+
+                case 0:
+
+                    print()
+                    self.get_input(Cad.lista_de_reproduccion)
+                    return
+
+                case 1:
+
+                    if self.lista_reproduccion.head == None:
+                        print()
+                        print("No hay canciones en la lista de reproducción")
+                        print()
+                        self.get_input(Cad.reproducir)
+                        return
+
+                    if not self.listaCancionReproducir:
+                        actual = self.lista_reproduccion.head
+
+                        while True:
+                            self.listaCancionReproducir.enqueue(actual)
+                            actual = actual.siguiente
+
+                            if actual == self.lista_reproduccion.head:
+                                break
+
+                        self.indiceActual = 0
+                        self.reproduciendo = self.listaCancionReproducir.front()
+                        cancion = self.reproduciendo
+                        self.historial_update(cancion)
+
+                case 2:
+
+                    if self.listaCancionReproducir == []:
+                        print()
+                        print("No hay canción o lista de canciónes que esta reproduciendo")
+                        self.get_input(Cad.reproducir)
+                        return
+
+                    if self.indiceActual == self.listaCancionReproducir.size() - 1:
+
+                        if self.estado_repetir_lista == True:
+                            self.indiceActual = 0
+
+                        else:
+                            print()
+                            print("No hay una canción siguiente")
+                            self.get_input(Cad.reproducir)
+                            return
+
+                    else:
+                        self.indiceActual += 1
+
+                    cancion = self.listaCancionReproducir.obtener(self.indiceActual)
+                    self.reproduciendo = cancion
+                    self.historial_update(cancion)
+
+
+                case 3:
+
+                    if self.listaCancionReproducir.is_empty() == True:
+                        print()
+                        print("No hay canción o lista de canciónes que esta reproduciendo")
+                        self.get_input(Cad.reproducir)
+                        return
+
+                    if self.indiceActual == 0:
+
+                        if self.estado_repetir_lista == True:
+                            self.indiceActual = self.listaCancionReproducir.size() - 1
+
+                        else:
+                            print()
+                            print("No hay una canción anterior")
+                            self.get_input(Cad.reproducir)
+                            return
+
+                    else:
+                        self.indiceActual -= 1
+
+                    cancion = self.listaCancionReproducir.obtener(self.indiceActual)
+                    self.reproduciendo = cancion
+                    self.historial_update(cancion)
+
+                case 4:
+
+                    if self.reproduciendo == None:
+                        print()
+                        print("No hay canción o lista de canciónes que esta reproduciendo")
+                        self.get_input(Cad.reproducir)
+                        return
+
+                    print(self.reproduciendo)
+                    print()
+
+            return self.reproducir(cancion)
+
     # ===================== Lista de favoritos ===========================
 
     def favoritos(self):
@@ -883,6 +1019,7 @@ class Menu:
         print()
         self.get_input(Cad.cola)
 
+
     # ========================== Historial ===============================
 
     def historial(self):
@@ -959,12 +1096,11 @@ class Main:
     def __init__(self):
         self.state = Cad.inicio
         self.running = True
-        self.windows = [Cad.inicio, Cad.biblioteca, Cad.buscar, Cad.lista_de_reproduccion,
-                        Cad.mostrar, Cad.reproducir, Cad.cola,
-                        Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
+        self.windows = [Cad.inicio, Cad.biblioteca, Cad.buscar, Cad.lista_de_reproduccion
+                        , Cad.reproducir, Cad.cola, Cad.favoritos, Cad.historial, Cad.ordenar, Cad.aleatorio,
                         Cad.crear_agregar, Cad.crear_reproducir, Cad.crear_eliminar,
-                        Cad.cambiar_orden, Cad.repetir_lista, Cad.agregar_a_la_cola
-                        ,Cad.agregar_siguiente_cola, Cad.agregar_favoritos]
+                        Cad.cambiar_orden, Cad.repetir_lista, Cad.agregar_a_la_cola, Cad.reproducir_cola
+                        ,Cad.agregar_siguiente_cola, Cad.agregar_favoritos, Cad.mostrar_lista_de_reproduccion]
 
         self.sql = SQL()
         self.menu = Menu(self.get_input, self.verificar, self.import_sql())
@@ -977,7 +1113,7 @@ class Main:
             self.state = data
 
     # Función que carga las canciones de la base de datos en 6 árboles, cada arbol tiene
-    # distinto tipo en self. orden, los cuales son: id, nombre, artista, album, género y duración
+    # distinto tipo en self.orden, los cuales son: id, nombre, artista, album, género y duración
     def import_sql(self):
         arboles = {
             Cad.id: ArbolBinario(Cad.id),
