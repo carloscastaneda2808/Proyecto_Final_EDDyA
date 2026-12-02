@@ -36,4 +36,4 @@ class Cad:
 
     # lista de favoritos
     lista_favoritos = "lista_favoritos"
-
+    agregar_favoritos = "agregar_favoritos"
