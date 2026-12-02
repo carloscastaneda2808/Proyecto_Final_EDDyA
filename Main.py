@@ -894,12 +894,6 @@ class Menu:
         self.get_input(Cad.inicio)
         pass
 
-    def favoritos(self):
-        print("=== Favoritos ===")
-        print()
-        self.get_input(Cad.inicio)
-        pass
-
     # ========================== Historial ===============================
 
     def historial(self):
