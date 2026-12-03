@@ -45,7 +45,9 @@ class Deque:
 
         return None
 
-    def obtener(self, indice):
+    def enqueue_por_id(self, indice):
+        indice = int(indice)
+
         if indice < 0 or indice >= self.cantidad:
             return None
 
@@ -103,6 +105,32 @@ class Deque:
             self.tail = nuevo
             self.cantidad += 1
 
+    def eliminar_por_id(self, id):
+        actual = self.head
+
+        while actual != None:
+            if actual.datos[Cad.id] == int(id):
+
+                if actual == self.head:
+                    self.head = actual.siguiente
+                else:
+                    actual.anterior.siguiente = actual.siguiente
+
+                if actual == self.tail:
+                    self.tail = actual.anterior
+                else:
+                    actual.siguiente.anterior = actual.anterior
+
+                self.cantidad -= 1
+
+                actual.anterior = None
+                actual.siguiente = None
+
+                return actual
+
+            actual = actual.siguiente
+
+        return None
 
     def eliminar(self, nodo):
 
@@ -188,9 +216,12 @@ class Deque:
     def mostrar_adelante(self):
         actual = self.head
         while actual is not None:
-            print(actual.datos, end =' <-> ')
+            print(actual.reproduccion, end =' <-> ')
             actual = actual.siguiente
-        print('None')
+            print()
+
+        if actual ==None:
+            print('None')
 
     def mostrar_atras(self):
         actual = self.tail

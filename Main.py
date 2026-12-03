@@ -302,13 +302,10 @@ class Menu:
 
         if cancion is not None:
 
-            if cancion == self.reproduciendo:
-                self.reproduciendo = None
-
             if self.lista_reproduccion.eliminar(cancion.datos.values()):
-                print("La canción se eliminó de la lista de reproducción")
+                print(F"La canción ¨{cancion.datos[Cad.nombre]}¨ se eliminó de la lista de reproducción")
             else:
-                print("La canción no pertenecía a la lista de reproducción")
+                print("La canción ¨{cancion.datos[Cad.nombre]}¨ no pertenecía a la lista de reproducción")
 
         print()
         self.get_input(Cad.lista_de_reproduccion)
@@ -592,7 +589,7 @@ class Menu:
                             break
 
                     self.indiceActual = 0
-                    self.reproduciendo = self.listaCancionReproducir.obtener(self.indiceActual)
+                    self.reproduciendo = self.listaCancionReproducir.enqueue_por_id(self.indiceActual)
                     cancion = self.reproduciendo
                     self.historial_update(cancion)
 
@@ -618,7 +615,7 @@ class Menu:
                 else:
                     self.indiceActual += 1
 
-                cancion = self.listaCancionReproducir.obtener(self.indiceActual)
+                cancion = self.listaCancionReproducir.enqueue_por_id(self.indiceActual)
                 self.reproduciendo = cancion
                 self.historial_update(cancion)
 
@@ -645,7 +642,7 @@ class Menu:
                 else:
                     self.indiceActual -= 1
 
-                cancion = self.listaCancionReproducir.obtener(self.indiceActual)
+                cancion = self.listaCancionReproducir.enqueue_por_id(self.indiceActual)
                 self.reproduciendo = cancion
                 self.historial_update(cancion)
 
@@ -900,7 +897,7 @@ class Menu:
                     else:
                         self.indiceActual += 1
 
-                    cancion = self.listaCancionReproducir.obtener(self.indiceActual)
+                    cancion = self.listaCancionReproducir.enqueue_por_id(self.indiceActual)
                     self.reproduciendo = cancion
                     self.historial_update(cancion)
 
@@ -927,7 +924,7 @@ class Menu:
                     else:
                         self.indiceActual -= 1
 
-                    cancion = self.listaCancionReproducir.obtener(self.indiceActual)
+                    cancion = self.listaCancionReproducir.enqueue_por_id(self.indiceActual)
                     self.reproduciendo = cancion
                     self.historial_update(cancion)
 

@@ -107,6 +107,10 @@ class ListaDobleCircular:
             print('None')
 
     def eliminar(self, datos):
+
+        if self.head == None:
+            return False
+
         nodo = Nodo(*datos)
         actual = self.head
 
@@ -125,20 +129,20 @@ class ListaDobleCircular:
     def eliminar_funcion(self, nodo):
         if self.head == self.tail:
             self.head = self.tail = None
-            
-        else:
-            if not nodo.comparar(self.head):
-                nodo.anterior.siguiente = nodo.siguiente
-                
-            else:
-                self.head = nodo.siguiente
-                self.head.anterior = self.tail
 
-            if not nodo.comparar(self.tail):
-                nodo.siguiente.anterior = nodo.anterior
-            else:
+        else:
+            nodo.anterior.siguiente = nodo.siguiente
+            nodo.siguiente.anterior = nodo.anterior
+
+            if nodo == self.head:
+                self.head = nodo.siguiente
+
+            if nodo == self.tail:
                 self.tail = nodo.anterior
-                self.tail.siguiente = self.head
+
+        # Desconectar el nodo eliminado de la lista
+        nodo.anterior = None
+        nodo.siguiente = None
 
     def buscarCancion(self, datos):
 
