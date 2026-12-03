@@ -47,15 +47,14 @@ class Menu:
         }
         # La lista donde se guardan las canciones que se quieren reproducir
         self.lista_reproduccion = ListaDobleCircular()
-        self.listaCancionReproducir = Deque()
         self.reproduciendo = None
-        self.indiceActual = 0
 
         # repetir lista
         self.estado_repetir_lista = False
 
         # cola de reproducción
-        self.colaReproduccion = Deque()
+        self.listaCancionReproducir = Deque()
+        self.indiceActual = 0
 
         # lista de favoritos
         self.listaFavoritos = ListaDoble()
@@ -750,7 +749,7 @@ class Menu:
 
         if cancion is not None:
 
-            self.colaReproduccion.enqueue(cancion.datos.values())
+            self.listaCancionReproducir.enqueue(cancion.datos.values())
             print("La canción se añadió a la Cola de reproducción")
 
         print()
@@ -811,7 +810,7 @@ class Menu:
 
         if cancion is not None:
 
-            self.colaReproduccion.enqueue_front(cancion.datos.values())
+            self.listaCancionReproducir.enqueue_front(cancion.datos.values())
             print("La canción se añadió a la Cola de reproducción como siguiente canción")
 
         print()
