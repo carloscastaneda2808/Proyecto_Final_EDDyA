@@ -59,11 +59,15 @@ class Pila:
                 actual = actual.siguiente
         return None
 
-    def top(self):
-        return self.top
+    def peek(self):
+        if isinstance(self.top, Nodo):
+            return self.top.valor
+        return None
 
-    def bottom(self):
-        return self.bottom
+    def buttom(self):
+        if isinstance(self.bottom, Nodo):
+            return self.bottom.valor
+        return None
 
     def is_empty(self):
         return self.height == 0

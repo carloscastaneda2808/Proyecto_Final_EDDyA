@@ -1,19 +1,26 @@
-from Cancion.Settings import Cad
+from Settings.Cad import Cad
 
 class Cancion:
-    def __init__(self, datos):
+    def __init__(self, datos, histo_update):
         self.id, self.nombre, self.artista, self.album, self.genero, self.duracion = datos
         self.id = int(self.id)
         self.duracion = int(self.duracion)
         self.running = False
+        self.histo_update = histo_update
 
     def run(self):
+        if not self.running:
+            self.histo_update(self)
+
         self.running = True
 
     def pause(self):
         self.running = False
 
     def click(self):
+        if not self.running:
+            self.histo_update(self)
+
         self.running = not self.running
         return self.running
 

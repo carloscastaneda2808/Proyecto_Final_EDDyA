@@ -88,9 +88,9 @@ class ArbolBinario:
         if raiz is None:
             return None
 
-        if dato == raiz.cancion.get(dato):
+        if dato == raiz.cancion.get(self.orden):
             return raiz
-        elif dato < raiz.cancion.get(dato):
+        elif dato < raiz.cancion.get(self.orden):
             return self.buscar_recursivo(dato, raiz.izquierdo)
         else:
             return self.buscar_recursivo(dato, raiz.derecho)

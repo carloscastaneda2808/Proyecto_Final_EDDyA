@@ -65,10 +65,10 @@ class Cola:
         return None
 
     def front(self):
-        return self.head
+        return self.head.valor
 
     def rear(self):
-        return self.tail
+        return self.tail.valor
 
     def is_empty(self):
         return self.cantidad == 0

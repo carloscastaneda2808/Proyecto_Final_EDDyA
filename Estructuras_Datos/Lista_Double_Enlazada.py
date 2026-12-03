@@ -75,11 +75,22 @@ class ListaDoble:
                 actual = actual.siguiente
         return None
 
+    def get(self, indice):
+        if indice < 0 or indice >= self.cantidad:
+            return None
+
+        actual = self.head
+
+        for i in range(indice):
+            actual = actual.siguiente
+
+        return actual.valor
+
     def first(self):
-        return self.head
+        return self.head.valor
 
     def last(self):
-        return self.tail
+        return self.tail.valor
 
     def is_empty(self):
         return self.cantidad == 0

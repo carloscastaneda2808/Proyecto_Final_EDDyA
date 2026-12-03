@@ -12,7 +12,7 @@ class ListaDobleCircular:
         self.head = None
         self.tail = None
         self.cantidad = 0
-
+        self.peon = None
     # Modificar
     def agregar_inicio(self, valor):
         nodo = Nodo(valor)
@@ -21,6 +21,7 @@ class ListaDobleCircular:
             self.head = self.tail = nodo
             nodo.siguiente = nodo
             nodo.anterior = nodo
+            self.peon = nodo
         else:
             nodo.siguiente = self.head
             nodo.anterior = self.tail
@@ -39,6 +40,7 @@ class ListaDobleCircular:
             self.head = self.tail = nodo
             nodo.siguiente = nodo
             nodo.anterior = nodo
+            self.peon = nodo
         else:
             nodo.anterior = self.tail
             nodo.siguiente = self.head
@@ -55,6 +57,9 @@ class ListaDobleCircular:
 
         if nodo is None:
             return None
+
+        if nodo == self.peon:
+            self.peon = None
 
         if self.head == self.tail:
             self.head = self.tail = None
@@ -78,6 +83,7 @@ class ListaDobleCircular:
         self.head = None
         self.tail = None
         self.cantidad = 0
+        self.peon = None
 
     # Consulta
     def buscar(self, valor):
@@ -122,10 +128,14 @@ class ListaDobleCircular:
         return actual.valor
 
     def first(self):
-        return self.head
+        if isinstance(self.head, Nodo):
+            return self.head.valor
+        return None
 
     def last(self):
-        return self.tail
+        if isinstance(self.tail, Nodo):
+            return self.tail.valor
+        return None
 
     def is_empty(self):
         return self.cantidad == 0
@@ -163,6 +173,39 @@ class ListaDobleCircular:
             print(self.tail.valor)
         else:
             print('None')
+
+    # Peon
+    def get_peon(self):
+        if isinstance(self.peon, Nodo):
+            return self.peon.valor
+        return None
+
+    def siguiente_peon(self, repet):
+        if not isinstance(self.peon, Nodo):
+            return None
+        if self.peon == self.tail and not repet:
+            return None
+
+        self.peon = self.peon.siguiente
+        return self.peon.valor
+
+    def anterior_peon(self, repet):
+        if not isinstance(self.peon, Nodo):
+            return None
+        if self.peon == self.head and not repet:
+            return None
+
+        self.peon = self.peon.anterior
+        return self.peon.valor
+
+    def cambiar_peon(self, valor):
+        nodo = self.buscar_nodo(valor)
+
+        if nodo is None:
+            return None
+
+        self.peon = nodo
+        return self.peon
 
     # Extra
     def __str__(self):
