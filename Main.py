@@ -70,11 +70,11 @@ class Menu:
         print("1) Mostrar biblioteca")
         print("2) Buscar canción")
         print("3) Lista de reproducción")
-        print("5) Cola de reproducción")
-        print("6) Favoritos")
-        print("7) Historial")
-        print("8) Búsqueda de canciones")
-        print("9) Reproducción aleatoria")
+        print("4) Cola de reproducción")
+        print("5) Favoritos")
+        print("6) Historial")
+        print("7) Búsqueda de canciones")
+        print("8) Reproducción aleatoria")
 
         opcion = self.verificar(0, 10)
 
@@ -85,11 +85,11 @@ class Menu:
             case 1: self.get_input(Cad.biblioteca)
             case 2: self.get_input(Cad.buscar)
             case 3: self.get_input(Cad.lista_de_reproduccion)
-            case 5: self.get_input(Cad.cola)
-            case 6: self.get_input(Cad.favoritos)
-            case 7: self.get_input(Cad.historial)
-            case 8: self.get_input(Cad.buscar)
-            case 9: self.get_input(Cad.aleatorio)
+            case 4: self.get_input(Cad.cola)
+            case 5: self.get_input(Cad.favoritos)
+            case 6: self.get_input(Cad.historial)
+            case 7: self.get_input(Cad.buscar)
+            case 8: self.get_input(Cad.aleatorio)
 
         print()
 
