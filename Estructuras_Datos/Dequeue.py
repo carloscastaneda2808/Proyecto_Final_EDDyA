@@ -146,7 +146,7 @@ class Deque:
 
         self.cantidad -= 1
 
-    def eleminar_inicio(self):
+    def eliminar_inicio(self):
 
         if self.head is None:
             print("No hay canciones guardadas en la cola de canciones")
@@ -167,7 +167,7 @@ class Deque:
 
         print("Eliminado")
 
-    def eleminar_final(self):
+    def eliminar_final(self):
 
         if self.tail is None:
             print("No hay canciones guardadas en la cola de canciones")
@@ -228,4 +228,18 @@ class Deque:
         while actual is not None:
             print(actual.datos, end =' <-> ')
             actual = actual.anterior
-        print('None')
+
+        if actual ==None:
+            print('None')
+
+    def mostrar_cancion(self):
+        actual = self.head
+
+        if actual is None:
+            print('None')
+            return
+
+        while actual is not None:
+            print(actual.reproduccion())
+            actual = actual.siguiente
+            print()
